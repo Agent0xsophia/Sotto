@@ -3,7 +3,7 @@
 Record of significant decisions, with the reason.
 
 ## D1. One platform contract, many suppliers (Option B)
-**Decision:** a single deployed `SottoRebateEngine` serves every supplier; any address can `createProgram`.
+**Decision:** a single deployed `Sotto` serves every supplier; any address can `createProgram`.
 **Why:** it is reusable infrastructure, not a one-off demo. Every supplier, buyer and auditor uses its own wallet against the same contract, which is also the most honest multi-party demo.
 **Cost:** a slightly richer contract than a per-supplier deployment.
 

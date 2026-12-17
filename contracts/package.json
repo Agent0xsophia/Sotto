@@ -1,8 +1,8 @@
 {
-  "name": "soto-contracts",
+  "name": "sotto-contracts",
   "version": "0.1.0",
   "private": true,
-  "description": "Sotto confidential rebate engine contracts (Zama FHEVM, BNB Smart Chain)",
+  "description": "Sotto contracts - confidential volume rebates (Zama FHEVM, BNB Smart Chain)",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -13,7 +13,7 @@
     "chain": "hardhat node --network hardhatMainnet",
     "clean": "rimraf ./artifacts ./cache ./coverage ./dist ./ignition/deployments ./*.tsbuildinfo",
     "compile": "hardhat build",
-    "deploy:bscTestnet": "hardhat ignition deploy --network bscTestnet ignition/modules/SottoRebateEngine.ts",
+    "deploy:bscTestnet": "hardhat ignition deploy --network bscTestnet ignition/modules/Sotto.ts",
     "test": "hardhat test"
   },
   "dependencies": {

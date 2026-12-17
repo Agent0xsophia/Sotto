@@ -4,12 +4,12 @@ pragma solidity ^0.8.24;
 import {FHE, euint64, ebool, externalEuint64} from "@fhevm/solidity/lib/FHE.sol";
 import {ZamaMultiChainConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 
-/// @title Sotto - confidential volume-rebate engine
+/// @title Sotto - confidential volume rebates
 /// @notice Suppliers publish rebate programmes with encrypted tiers. Buyers submit their purchase
 ///         volume encrypted. The contract computes each buyer's rebate on ciphertext and only the
 ///         programme total is ever revealed. Individual volumes and rebates stay encrypted.
 /// @dev One deployment serves many suppliers (any address can create a programme).
-contract SottoRebateEngine is ZamaMultiChainConfig {
+contract Sotto is ZamaMultiChainConfig {
     uint8 public constant MAX_TIERS = 8;
     /// @notice Volumes are in whole currency units scaled by 100 (cents), rebates in the same unit.
     uint64 public constant MAX_VOLUME = 1_000_000_000_000_000; // 1e15 cents guard rail

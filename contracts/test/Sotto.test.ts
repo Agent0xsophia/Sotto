@@ -10,11 +10,11 @@ const TIERS = [
   { rate: 600n, min: 4_000_000n * DOLLAR }, // 6% from $4M
 ];
 
-void describe('SottoRebateEngine', async function () {
+void describe('Sotto', async function () {
   const connection = await network.create();
   const { fhevm, viem, networkHelpers } = connection;
   const [deployer, supplier, buyerA, buyerB, buyerC, auditor] = await viem.getWalletClients();
-  const engine = await viem.deployContract('SottoRebateEngine');
+  const engine = await viem.deployContract('Sotto');
   const addr = (w: { account: { address: `0x${string}` } }) => w.account.address;
 
   async function encryptedTiers(userAddress: `0x${string}`) {
