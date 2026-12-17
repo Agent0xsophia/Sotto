@@ -1,0 +1,14 @@
+# secrets and keys - never commit
+secrets/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+out/
+cache/
+artifacts/
+coverage/
+*.log
+
+.ref/
