@@ -1,4 +1,4 @@
-import fhevmPlugin from '@fhevm/hardhat-plugin-v3';
+﻿import fhevmPlugin from '@fhevm/hardhat-plugin-v3';
 import hardhatToolboxViemPlugin from '@nomicfoundation/hardhat-toolbox-viem';
 import { defineConfig } from 'hardhat/config';
 import { readFileSync, existsSync } from 'node:fs';

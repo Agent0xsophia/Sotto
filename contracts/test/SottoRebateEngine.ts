@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+﻿import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { network } from 'hardhat';
 import { zeroHash } from 'viem';
@@ -10,11 +10,11 @@ const TIERS = [
   { rate: 600n, min: 4_000_000n * DOLLAR }, // 6% from $4M
 ];
 
-void describe('SotoRebateEngine', async function () {
+void describe('SottoRebateEngine', async function () {
   const connection = await network.create();
   const { fhevm, viem, networkHelpers } = connection;
   const [deployer, supplier, buyerA, buyerB, buyerC, auditor] = await viem.getWalletClients();
-  const engine = await viem.deployContract('SotoRebateEngine');
+  const engine = await viem.deployContract('SottoRebateEngine');
   const addr = (w: { account: { address: `0x${string}` } }) => w.account.address;
 
   async function encryptedTiers(userAddress: `0x${string}`) {

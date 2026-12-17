@@ -1,17 +1,17 @@
-# PROGRESS
+﻿# PROGRESS
 
 ## Done
 - Wallet set: 5 test wallets (supplier, buyer A/B/C, auditor) on BSC testnet, all funded with tBNB for gas.
   Keys live in `secrets/wallets.testnet.json` (git-ignored, testnet only).
 - Tooling: `tools/gen-wallets.mjs` (wallet generator, verified against a known test vector), `tools/wallets/send.mjs` (tBNB transfers).
 - Contracts package (Hardhat 3 + `@fhevm/hardhat-plugin-v3` 0.14.x) compiles with solc 0.8.27.
-- `contracts/contracts/SotoRebateEngine.sol`: encrypted tier programmes, buyer registration, encrypted volume submission,
+- `contracts/contracts/SottoRebateEngine.sol`: encrypted tier programmes, buyer registration, encrypted volume submission,
   per-buyer rebate computation on ciphertext, public reveal of the programme total only, auditor grants with expiry record.
 - 8 contract tests pass locally (FHE mock environment): correct tier maths, private decryption rules, total-only reveal,
   submit rules, out-of-range volumes, grants, empty program.
 
 ## Next
-1. Deploy `SotoRebateEngine` to BSC testnet and record the address.
+1. Deploy `SottoRebateEngine` to BSC testnet and record the address.
 2. Confirm how cUSDCMock/USDCMock test tokens are obtained (public mint or faucet); deploy our own ERC-20 + confidential wrapper if not.
 3. Private rebate payout in a confidential token (ERC-7984), with the supplier as payer.
 4. Frontend (React + Vite): landing story, program builder, buyer portal, auditor view, Scenario Sandbox, Evidence page.
