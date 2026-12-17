@@ -1,4 +1,4 @@
-﻿# Sotto — Product Plan (plain-English version)
+# Sotto — Product Plan (plain-English version)
 
 Status: planning only. Nothing is built yet.
 Track: Zama — Confidential Onchain Finance (BNB Privacy Hackathon, BSC testnet).

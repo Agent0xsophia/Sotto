@@ -1,4 +1,4 @@
-﻿# DECISIONS
+# DECISIONS
 
 Record of significant decisions, with the reason.
 
