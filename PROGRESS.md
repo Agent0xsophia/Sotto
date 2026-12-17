@@ -25,3 +25,7 @@
 ## Deployed
 
 - **Sotto contract (BSC testnet, chain 97):** `0x49ba2068A7176F309DD2DABc66CF763c75A9006c` (verified: runtime code present, programCount() = 0)
+
+## Proven on testnet
+
+Real Zama FHE end-to-end run on BSC testnet passed (see docs/e2e-bsc-testnet.md): encrypted tiers, 3 encrypted volumes, per-buyer decrypt ,000 / ,000 / ,000, cross-buyer decrypt blocked, raw volume read blocked, auditor sees only the granted rebate, public total $410,000 revealed on-chain.
