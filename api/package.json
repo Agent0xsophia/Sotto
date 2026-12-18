@@ -1,0 +1,23 @@
+{
+  "name": "sotto-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sotto read-only API: programmes, buyers, grants and reports, served straight from BNB Smart Chain testnet.",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "start": "node --experimental-strip-types src/server.ts",
+    "test": "node --experimental-strip-types --test src/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.6",
+    "hono": "^4.11.3",
+    "viem": "^2.58.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.20.6",
+    "typescript": "~6.0.0"
+  }
+}

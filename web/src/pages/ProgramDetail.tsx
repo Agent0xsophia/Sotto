@@ -1,10 +1,11 @@
-﻿import { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Lock, Unlock, Check } from "lucide-react";
+import { Lock, Unlock, Check, Download } from "lucide-react";
 import { useWallet } from "../lib/wallet";
 import { write, SOTTO_ADDRESS, sottoAbi, publicClient, usd, shortAddr, EXPLORER } from "../lib/chain";
 import { getSdk, encryptUint64s, decryptOne, decryptPublic, friendlyError } from "../lib/zama";
 import { useProgram, useBuyers, programState, timeLeft } from "../lib/programs";
+import { API_URL, clientCsv, downloadText, hasApi } from "../lib/api";
 import { Button, Panel, ErrorBox, Skeleton, Cipher, Status, Notice, Field } from "../components/ui";
 
 const same = (a?: string, b?: string) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
@@ -65,7 +66,35 @@ export default function ProgramDetail() {
       {error && <ErrorBox message={error} />}
 
       {/* Ledger: the signature object */}
-      <Panel title="Encrypted ledger" aside={<span className="text-xs text-[var(--muted)]">volumes stay sealed for everyone, including the supplier</span>}>
+      <Panel
+        title="Encrypted ledger"
+        aside={
+          <div className="flex items-center gap-3">
+            <span className="hidden text-xs text-[var(--muted)] sm:inline">volumes stay sealed for everyone, including the supplier</span>
+            <Button
+              variant="ghost"
+              className="h-8 px-3 text-xs"
+              loading={busy === "export"}
+              onClick={() => {
+                setError(undefined);
+                setBusy("export");
+                void (async () => {
+                  try {
+                    const text = hasApi ? await (await fetch(`${API_URL}/api/programmes/${id}/report.csv`)).text() : await clientCsv(id);
+                    downloadText(`sotto-programme-${id}.csv`, text);
+                  } catch (e) {
+                    setError(friendlyError(e));
+                  } finally {
+                    setBusy(undefined);
+                  }
+                })();
+              }}
+            >
+              <Download size={14} aria-hidden /> Export report
+            </Button>
+          </div>
+        }
+      >
         {buyers.isPending ? <Skeleton rows={3} /> : buyers.data!.length === 0 ? <p className="text-sm text-[var(--muted)]">No buyers added yet.</p> : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[620px] text-left text-sm">
