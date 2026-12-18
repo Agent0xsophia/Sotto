@@ -3,7 +3,7 @@
   "framework": null,
   "installCommand": "npm install",
   "functions": {
-    "handler.ts": {
+    "api/handler.ts": {
       "maxDuration": 20,
       "memory": 512
     }
@@ -11,7 +11,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/handler"
+      "destination": "/api/handler"
     }
   ]
 }

@@ -17,3 +17,7 @@ tools/bin/
 
 .ghhome/
 .manus/
+
+.vercel-cli/
+.npm-cache/
+.vercel/
