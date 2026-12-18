@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const root = 'C:/Users/user/Downloads/Rebaterail';
+const root = new URL('..', import.meta.url).pathname.replace(/^\/|\/$/g, '');
 const art = JSON.parse(fs.readFileSync(`${root}/contracts/artifacts/contracts/Sotto.sol/Sotto.json`, 'utf8'));
 const keep = new Set(['createProgram', 'addBuyer', 'submitVolume', 'grantAuditor', 'revokeAuditor', 'finalize', 'revealTotal', 'getProgram', 'getBuyer', 'getBuyers', 'isGrantActive', 'programCount', 'MAX_TIERS', 'MAX_VOLUME', 'auditorGrants', 'payRebate']);
 const abi = art.abi.filter((x) => x.type === 'event' || keep.has(x.name));
