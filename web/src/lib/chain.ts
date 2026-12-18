@@ -13,8 +13,8 @@ export const CUSD_ADDRESS = (import.meta.env.VITE_CUSD_ADDRESS ??
   "0x14C4e4C1B2bc7f96931211BB7Da9728A700541B5") as `0x${string}`;
 
 export const cusdAbi = parseAbi([
-  "function mint(address to, externalEuint64 amount, bytes inputProof)",
-  "function confidentialTransfer(address to, externalEuint64 amount, bytes inputProof)",
+  "function mint(address to, bytes32 amount, bytes inputProof)",
+  "function confidentialTransfer(address to, bytes32 amount, bytes inputProof)",
   "function confidentialBalanceOf(address account) view returns (bytes32)",
   "function lastPayer(address account) view returns (address)",
 ]);
@@ -31,9 +31,9 @@ export const publicClient = createPublicClient({ chain: chainForWallet, transpor
 /** Minimal ABI for the Sotto contract (generated from contracts/contracts/Sotto.sol). */
 export const sottoAbi = parseAbi([
   "function programCount() view returns (uint256)",
-  "function createProgram(uint64 deadline, externalEuint64[] rates, externalEuint64[] mins, bytes[] rateProofs, bytes[] minProofs) returns (uint256)",
+  "function createProgram(uint64 deadline, bytes32[] rates, bytes32[] mins, bytes[] rateProofs, bytes[] minProofs) returns (uint256)",
   "function addBuyer(uint256 programId, address buyer)",
-  "function submitVolume(uint256 programId, externalEuint64 volume, bytes proof)",
+  "function submitVolume(uint256 programId, bytes32 volume, bytes proof)",
   "function grantAuditor(uint256 programId, address buyer, address auditor, uint64 validUntil)",
   "function revokeAuditor(uint256 programId, address buyer, address auditor)",
   "function payRebate(uint256 programId, address buyer, address token)",
