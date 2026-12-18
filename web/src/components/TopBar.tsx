@@ -1,4 +1,4 @@
-﻿import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { LogOut } from "lucide-react";
 import { useWallet } from "../lib/wallet";
 import { shortAddr } from "../lib/chain";
@@ -7,6 +7,7 @@ import { Button } from "./ui";
 const links = [
   { to: "/programs", label: "Programs" },
   { to: "/create", label: "New program" },
+  { to: "/sandbox", label: "Sandbox" },
   { to: "/auditor", label: "Auditor" },
   { to: "/evidence", label: "Evidence" },
 ];
