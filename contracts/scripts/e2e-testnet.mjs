@@ -13,7 +13,7 @@ import { bscTestnet as fheBsc } from '@zama-fhe/sdk/chains';
 import { node } from '@zama-fhe/sdk/node';
 
 const RPC = 'https://bsc-testnet-rpc.publicnode.com';
-const SOTTO = '0x49ba2068A7176F309DD2DABc66CF763c75A9006c';
+const SOTTO = '0x529d7447f2881666A854A896982db1Cc8F816Ac4';
 const abi = JSON.parse(fs.readFileSync(new URL('../artifacts/contracts/Sotto.sol/Sotto.json', import.meta.url))).abi;
 
 const wallets = JSON.parse(fs.readFileSync(new URL('../../secrets/wallets.testnet.json', import.meta.url))).wallets;
@@ -126,7 +126,22 @@ if (leaked) throw new Error('PRIVACY FAILURE: cross-buyer decrypt worked');
 
 // ---- 6. Auditor cannot read until the buyer grants, then sees only the granted rebate
 console.log('6. auditor view (granted by buyer-c)');
-await write(supplier, 'grantAuditor', [programId, buyers[2].address, auditor.address, deadline + 86400n]);
+// The supplier is refused: only the buyer can open its own rebate.
+let supplierBlocked = false;
+try {
+  await buyers[2].publicClient.simulateContract({
+    address: SOTTO,
+    abi,
+    functionName: 'grantAuditor',
+    args: [programId, buyers[2].address, auditor.address, deadline + 86400n],
+    account: supplier.address,
+  });
+} catch (e) {
+  supplierBlocked = /only the buyer/.test(String(e.message || e));
+  console.log('   supplier grant attempt: BLOCKED' + (supplierBlocked ? ' (only the buyer)' : ''));
+}
+if (!supplierBlocked) throw new Error('supplier was able to grant access to a buyer rebate');
+await write(buyers[2], 'grantAuditor', [programId, buyers[2].address, auditor.address, deadline + 86400n]);
 const active = await read('isGrantActive', [programId, buyers[2].address, auditor.address]);
 console.log('   isGrantActive', active);
 await auditor.sdk.permits.grantPermit([SOTTO]);

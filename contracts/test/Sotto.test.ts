@@ -135,13 +135,21 @@ void describe('Sotto', async function () {
     const id = await createProgram();
     await submit(id, buyerA, 500_000n * DOLLAR);
     const now = await networkHelpers.time.latest();
-    await engine.write.grantAuditor([id, addr(buyerA), addr(auditor), BigInt(now + 600)], { account: supplier.account });
+    // The supplier can never open a buyer's rebate to anyone.
+    await assert.rejects(engine.write.grantAuditor([id, addr(buyerA), addr(auditor), BigInt(now + 600)], { account: supplier.account }), /only the buyer/);
+    // Another buyer cannot grant access to someone else's rebate either.
+    await assert.rejects(engine.write.grantAuditor([id, addr(buyerA), addr(buyerB), BigInt(now + 600)], { account: buyerB.account }), /only the buyer/);
+    // The auditor cannot read before the buyer grants.
+    const [, , , preHandle] = await engine.read.getBuyer([id, addr(buyerA)]);
+    await assert.rejects(fhevm.helpers.decryptUint64({ euint64: preHandle, contractAddress: engine.address, userAddress: addr(auditor) }));
+
+    await engine.write.grantAuditor([id, addr(buyerA), addr(auditor), BigInt(now + 600)], { account: buyerA.account });
     assert.equal(await engine.read.isGrantActive([id, addr(buyerA), addr(auditor)]), true);
     const [, , , rebateHandle] = await engine.read.getBuyer([id, addr(buyerA)]);
     assert.equal(await fhevm.helpers.decryptUint64({ euint64: rebateHandle, contractAddress: engine.address, userAddress: addr(auditor) }), 10_000n * DOLLAR);
-    await assert.rejects(engine.write.grantAuditor([id, addr(buyerA), addr(auditor), 1n], { account: supplier.account }), /in past/);
-    await assert.rejects(engine.write.grantAuditor([id, addr(buyerA), addr(buyerB), BigInt(now + 600)], { account: buyerB.account }), /only supplier/);
-    await engine.write.revokeAuditor([id, addr(buyerA), addr(auditor)], { account: supplier.account });
+    await assert.rejects(engine.write.grantAuditor([id, addr(buyerA), addr(auditor), 1n], { account: buyerA.account }), /in past/);
+    await assert.rejects(engine.write.revokeAuditor([id, addr(buyerA), addr(auditor)], { account: supplier.account }), /only the buyer/);
+    await engine.write.revokeAuditor([id, addr(buyerA), addr(auditor)], { account: buyerA.account });
     assert.equal(await engine.read.isGrantActive([id, addr(buyerA), addr(auditor)]), false);
   });
 

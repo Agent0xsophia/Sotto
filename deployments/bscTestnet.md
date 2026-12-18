@@ -1,5 +1,12 @@
 # Sotto deployments
 
-Network: BNB Smart Chain testnet (chain 97)
+Network: BNB Smart Chain testnet (chain 97), explorer https://testnet.bscscan.com
 
-- **Sotto contract (BSC testnet, chain 97):** `0x49ba2068A7176F309DD2DABc66CF763c75A9006c` (verified: runtime code present, programCount() = 0)
+| # | Contract | Status | Notes |
+|---|---|---|---|
+| 2 | [0x529d7447f2881666A854A896982db1Cc8F816Ac4](https://testnet.bscscan.com/address/0x529d7447f2881666A854A896982db1Cc8F816Ac4) | **Current** | Auditor grants are buyer-only (D8). Real FHE end-to-end run passed on programme #0, see docs/e2e-bsc-testnet.md. |
+| 1 | [0x49ba2068A7176F309DD2DABc66CF763c75A9006c](https://testnet.bscscan.com/address/0x49ba2068A7176F309DD2DABc66CF763c75A9006c) | Superseded | First deployment. Same contract except the grant rule. |
+
+Verified after each deploy: runtime bytecode present, `programCount()` readable.
+
+Deployer: the supplier test wallet (see secrets, git-ignored). Ignition module: `contracts/ignition/modules/Sotto.ts`, deployment id `Sotto`.

@@ -12,3 +12,4 @@ coverage/
 *.log
 
 .ref/
+ignition/deployments/

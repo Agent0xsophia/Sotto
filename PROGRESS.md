@@ -1,31 +1,38 @@
-# PROGRESS
+# Sotto progress
+
+Name: **Sotto** (S-O-T-T-O). Sponsor: Zama Protocol on BNB Smart Chain testnet. Event: BNB Privacy Hackathon (Zama track), deadline 15 Jan 2027 23:59 UTC.
 
 ## Done
+
 - Wallet set: 5 test wallets (supplier, buyer A/B/C, auditor) on BSC testnet, all funded with tBNB for gas.
   Keys live in `secrets/wallets.testnet.json` (git-ignored, testnet only).
-- Tooling: `tools/gen-wallets.mjs` (wallet generator, verified against a known test vector), `tools/wallets/send.mjs` (tBNB transfers).
-- Contracts package (Hardhat 3 + `@fhevm/hardhat-plugin-v3` 0.14.x) compiles with solc 0.8.27.
-- `contracts/contracts/Sotto.sol`: encrypted tier programmes, buyer registration, encrypted volume submission,
-  per-buyer rebate computation on ciphertext, public reveal of the programme total only, auditor grants with expiry record.
-- 8 contract tests pass locally (FHE mock environment): correct tier maths, private decryption rules, total-only reveal,
-  submit rules, out-of-range volumes, grants, empty program.
+- Tooling: `tools/gen-wallets.mjs` (wallet generator), `tools/wallets/send.mjs` (tBNB transfers).
+- Contract `contracts/contracts/Sotto.sol`: encrypted tier programmes, buyer registration, encrypted volume submission,
+  per-buyer rebate computation on ciphertext, public reveal of the programme total only, buyer-only auditor grants with expiry.
+- 8 contract tests pass locally (FHE mock environment).
+- Deployed twice to BSC testnet. Current: `0x529d7447f2881666A854A896982db1Cc8F816Ac4` (see `deployments/bscTestnet.md`).
+- Real Zama FHE end-to-end run on testnet passed (programme #0, see `docs/e2e-bsc-testnet.md`): encrypted tiers,
+  3 encrypted volumes, per-buyer decrypt $10,000 / $100,000 / $300,000, cross-buyer decrypt blocked, raw volume read blocked,
+  supplier grant blocked, buyer-granted auditor sees only that rebate, public total $410,000 revealed on-chain.
+- Frontend `web/`: Vite 8 + React 19 + Tailwind v4 + viem + Zama SDK. Pages: Landing, Programs, Create, ProgramDetail,
+  Auditor, Evidence. Wallet connect via injected EIP-1193. Build, typecheck and Hallmark lint clean.
 
 ## Next
-1. Deploy `Sotto` to BSC testnet and record the address.
-2. Confirm how cUSDCMock/USDCMock test tokens are obtained (public mint or faucet); deploy our own ERC-20 + confidential wrapper if not.
-3. Private rebate payout in a confidential token (ERC-7984), with the supplier as payer.
-4. Frontend (React + Vite): landing story, program builder, buyer portal, auditor view, Scenario Sandbox, Evidence page.
-5. Backend (Hono on free tier) + Vercel hosting, end-to-end tests, docs.
+
+1. Backend (Hono, free tier): indexer for programmes, grant registry enforced at the API layer, public REST API + typed SDK.
+2. Confidential payout: confidential stablecoin (ERC-7984) rebate payment from the supplier.
+3. Scenario Sandbox and adversarial scenario page in the frontend.
+4. Vercel deploy of `web/`, backend deploy, end-to-end test from the deployed site.
+5. Push to GitHub (needs `gh` login as Agent0xsophia), video script, README polish, final QA against the rubric.
 
 ## Blockers / risks
-- USDCMock public mint on BSC testnet: unverified (docs do not say). Fallback: deploy our own test token.
-- FHEVM ACL grants cannot expire on-chain; expiry is recorded and enforced by our API layer (see DECISIONS.md).
-- Push to GitHub: needs authentication from this PC (no `gh` CLI installed).
 
-## Deployed
+- USDCMock public mint on BSC testnet: unverified. Fallback: deploy our own test token plus confidential wrapper.
+- FHEVM ACL grants cannot expire on-chain; expiry is recorded and enforced by our API layer (DECISIONS.md D5).
+- Push to GitHub: needs authentication from this PC (no `gh` CLI installed yet).
 
-- **Sotto contract (BSC testnet, chain 97):** `0x49ba2068A7176F309DD2DABc66CF763c75A9006c` (verified: runtime code present, programCount() = 0)
+## Environment notes (Windows)
 
-## Proven on testnet
-
-Real Zama FHE end-to-end run on BSC testnet passed (see docs/e2e-bsc-testnet.md): encrypted tiers, 3 encrypted volumes, per-buyer decrypt ,000 / ,000 / ,000, cross-buyer decrypt blocked, raw volume read blocked, auditor sees only the granted rebate, public total $410,000 revealed on-chain.
+- Git needs `safe.directory` for the repo when run from the sandbox user (set via `GIT_CONFIG_*` env vars).
+- Never edit source files with PowerShell `Set-Content` / `.Replace` on text with non-ASCII characters: use Node scripts in `tools/`.
+- PowerShell 5 `Invoke-WebRequest` TLS is broken; use Node `fetch` in `.mjs` scripts.

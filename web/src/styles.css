@@ -1,0 +1,98 @@
+/* Hallmark v2.0.0 · shape: app screen · genre: modern-minimal · surface: absolute · posture: restrained · hero: settled · nav: top bar · footer: single line · theme: custom (user named) · job: confidential rebates
+ * critique: yellow kept as one signal (action, selection, reveal); ink on paper; cipher pills are the one texture.
+ * waive: none
+ * answered: tokens first, no tracked caps labels, focus-visible everywhere, reduced-motion honoured, no invented figures
+ */
+@import "tailwindcss";
+@import "@fontsource/archivo/400.css";
+@import "@fontsource/archivo/500.css";
+@import "@fontsource/archivo/600.css";
+@import "@fontsource/archivo/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* Brand: colours read from zama.org's own stylesheet (the sponsor). */
+:root {
+  --bg: #fafafa;
+  --paper: #ffffff;
+  --ink: #332a02;
+  --ink-soft: #4a4020;
+  --muted: #6b6350;
+  --line: #e2e2e2;
+  --line-strong: #c8c8c8;
+  --yellow: #ffd209;
+  --yellow-mid: #ffe052;
+  --yellow-soft: #fff6cc;
+  --dark: #14110a;
+  --dark-soft: #221d10;
+  --danger: #b42318;
+  --ok: #1f7a3d;
+  --danger-soft: #fff5f4;
+  --ok-soft: #f0faf3;
+  --on-dark-mute: #d9d2b8;
+  --line-dark: #5c5540;
+  --shadow-hair: 0 1px 0 rgba(51, 42, 2, 0.06);
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+
+  --font-ui: "Archivo", system-ui, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, monospace;
+
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--yellow);
+  transition: none;
+}
+
+.data {
+  font-family: var(--font-data);
+  font-size: 0.875em;
+}
+
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -105,22 +105,24 @@ contract Sotto is ZamaMultiChainConfig {
     }
 
     /// @notice Grant an auditor read access to one buyer's rebate until `validUntil`.
-    /// @dev On-chain this records the grant window; the encrypted ACL permission itself is permanent on
-    ///      FHEVM, so expiry is enforced by the Sotto API layer (see docs/DECISIONS.md).
+    /// @dev Only the buyer itself can open its own rebate to someone else. The supplier can never grant
+    ///      access to a buyer's rebate. On-chain this records the grant window; the encrypted ACL
+    ///      permission itself is permanent on FHEVM, so expiry is enforced by the Sotto API layer
+    ///      (see DECISIONS.md, D8).
     function grantAuditor(uint256 programId, address buyer, address auditor, uint64 validUntil) external {
+        require(msg.sender == buyer, "Sotto: only the buyer");
         Program storage p = _programs[programId];
-        require(msg.sender == p.supplier, "Sotto: only supplier");
         require(p.buyerData[buyer].computed, "Sotto: rebate not computed");
+        require(auditor != address(0), "Sotto: no auditor");
         require(validUntil > block.timestamp, "Sotto: grant in past");
-        auditorGrants[programId][buyer][auditor] = Grant({auditor: auditor, validUntil: validUntil});
+        auditorGrants[programId][buyer][auditor] = Grant({ auditor: auditor, validUntil: validUntil });
         FHE.allow(p.buyerData[buyer].rebate, auditor);
         emit AuditorGranted(programId, buyer, auditor, validUntil);
     }
 
-    /// @notice Revoke an auditor grant (applied from now on; see note on grantAuditor).
+    /// @notice Revoke an auditor grant. Only the buyer can revoke (applied from now on; see grantAuditor).
     function revokeAuditor(uint256 programId, address buyer, address auditor) external {
-        Program storage p = _programs[programId];
-        require(msg.sender == p.supplier, "Sotto: only supplier");
+        require(msg.sender == buyer, "Sotto: only the buyer");
         auditorGrants[programId][buyer][auditor].validUntil = 0;
         emit AuditorRevoked(programId, buyer, auditor);
     }

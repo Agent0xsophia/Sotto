@@ -31,3 +31,8 @@ Record of significant decisions, with the reason.
 ## D7. Test tokens
 **Decision:** start with tBNB for gas only; use cUSDCMock only if it can be obtained, otherwise deploy our own test stablecoin wrapped by a confidential wrapper.
 **Why:** Zama's docs do not say whether USDCMock has a public mint.
+
+## D8. Only the buyer can grant auditor access
+**Decision:** `grantAuditor` and `revokeAuditor` require `msg.sender == buyer`. The supplier cannot open a buyer's rebate to anyone.
+**Why:** the earlier version let the supplier grant access to any buyer's rebate, which would break the privacy promise (a supplier could hand a buyer's rebate to itself or a third party).
+**Evidence:** contract test "supports auditor grants with an expiry and revocation" and the testnet E2E run both show the supplier attempt being refused.
