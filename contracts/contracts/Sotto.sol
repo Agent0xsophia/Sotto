@@ -143,6 +143,7 @@ contract Sotto is ZamaMultiChainConfig {
     function payRebate(uint256 programId, address buyer, address token) external {
         Program storage p = _programs[programId];
         Buyer storage b = p.buyerData[buyer];
+        require(msg.sender == p.supplier, "Sotto: only supplier");
         require(b.computed, "Sotto: rebate not computed");
         require(!b.paid, "Sotto: already paid");
         require(token != address(0), "Sotto: no token");

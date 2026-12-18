@@ -2,7 +2,7 @@ import { ZamaSDK } from "@zama-fhe/sdk";
 import { createConfig } from "@zama-fhe/sdk/viem";
 import { web } from "@zama-fhe/sdk/web";
 import type { WalletClient } from "viem";
-import { FHE_CHAIN, publicClient } from "./chain";
+import { FHE_CHAIN, publicClient, cusdAbi } from "./chain";
 
 const cache = new WeakMap<WalletClient, ZamaSDK>();
 
@@ -59,6 +59,11 @@ export async function decryptPublic(
   return { total: BigInt(res.clearValues[handle] ?? 0n), proof: res.decryptionProof as `0x${string}` };
 }
 
+/** Decrypts a confidential token balance (only the owner is allowed by the token). */
+export async function decryptBalance(sdk: ZamaSDK, account: `0x${string}`, tokenAddress: `0x${string}`): Promise<bigint> {
+  const handle = (await publicClient.readContract({ address: tokenAddress, abi: cusdAbi, functionName: "confidentialBalanceOf", args: [account] })) as `0x${string}`;
+  return decryptOne(sdk, handle, tokenAddress);
+}
 export function friendlyError(e: unknown): string {
   const msg = String((e as Error)?.message ?? e);
   if (/not entitled/i.test(msg)) return "This encrypted value belongs to someone else. Only its owner can decrypt it.";

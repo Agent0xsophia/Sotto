@@ -13,9 +13,9 @@ import { bscTestnet as fheBsc } from '@zama-fhe/sdk/chains';
 import { node } from '@zama-fhe/sdk/node';
 
 const RPC = 'https://bsc-testnet-rpc.publicnode.com';
-const SOTTO = '0x8E5133F15f7D6f20619890790499c9ec40a8Df1A';
+const SOTTO = '0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb';
 const abi = JSON.parse(fs.readFileSync(new URL('../artifacts/contracts/Sotto.sol/Sotto.json', import.meta.url))).abi;
-const CUSD = '0xC4FEDD9305327B88B706270046462E1154aAA590';
+const CUSD = '0x14C4e4C1B2bc7f96931211BB7Da9728A700541B5';
 const tokenAbi = JSON.parse(fs.readFileSync(new URL('../artifacts/contracts/ConfidentialUSDMock.sol/ConfidentialUSDMock.json', import.meta.url))).abi;
 
 const wallets = JSON.parse(fs.readFileSync(new URL('../../secrets/wallets.testnet.json', import.meta.url))).wallets;
@@ -61,7 +61,7 @@ const buyers = wallets.filter((w) => /^buyer/.test(w.id)).map(makeActor);
 const auditor = makeActor(byId['auditor'] ?? wallets[wallets.length - 1]);
 
 // ---- 1. Supplier creates a program with ENCRYPTED tiers: 2% / 4% / 6% at $0 / $1M / $4M
-const deadline = BigInt(Math.floor(Date.now() / 1000) + 150);
+const deadline = BigInt(Math.floor(Date.now() / 1000) + 420);
 const rates = [200n, 400n, 600n]; // basis points
 const mins = [0n, 100_000_000n, 400_000_000n]; // cents
 const tiers = await encrypt(

@@ -55,8 +55,8 @@ export function useBuyer(id?: bigint, buyer?: `0x${string}`) {
     queryKey: ["buyer", id?.toString(), buyer],
     enabled: id !== undefined && !!buyer,
     queryFn: async () => {
-      const r = (await publicClient.readContract({ address: SOTTO_ADDRESS, abi: sottoAbi, functionName: "getBuyer", args: [id!, buyer!] })) as readonly [boolean, boolean, `0x${string}`, `0x${string}`];
-      return { joined: r[0], computed: r[1], volumeHandle: r[2], rebateHandle: r[3] };
+      const r = (await publicClient.readContract({ address: SOTTO_ADDRESS, abi: sottoAbi, functionName: "getBuyer", args: [id!, buyer!] })) as readonly [boolean, boolean, `0x${string}`, `0x${string}`, boolean, `0x${string}`];
+      return { joined: r[0], computed: r[1], volumeHandle: r[2], rebateHandle: r[3], paid: r[4], paidToken: r[5] };
     },
   });
 }

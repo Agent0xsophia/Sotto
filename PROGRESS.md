@@ -4,35 +4,42 @@ Name: **Sotto** (S-O-T-T-O). Sponsor: Zama Protocol on BNB Smart Chain testnet. 
 
 ## Done
 
-- Wallet set: 5 test wallets (supplier, buyer A/B/C, auditor) on BSC testnet, all funded with tBNB for gas.
-  Keys live in `secrets/wallets.testnet.json` (git-ignored, testnet only).
-- Tooling: `tools/gen-wallets.mjs` (wallet generator), `tools/wallets/send.mjs` (tBNB transfers).
-- Contract `contracts/contracts/Sotto.sol`: encrypted tier programmes, buyer registration, encrypted volume submission,
-  per-buyer rebate computation on ciphertext, public reveal of the programme total only, buyer-only auditor grants with expiry.
-- 8 contract tests pass locally (FHE mock environment).
-- Deployed twice to BSC testnet. Current: `0x8E5133F15f7D6f20619890790499c9ec40a8Df1A` (see `deployments/bscTestnet.md`).
-- Real Zama FHE end-to-end run on testnet passed (programme #0, see `docs/e2e-bsc-testnet.md`): encrypted tiers,
-  3 encrypted volumes, per-buyer decrypt $10,000 / $100,000 / $300,000, cross-buyer decrypt blocked, raw volume read blocked,
-  supplier grant blocked, buyer-granted auditor sees only that rebate, public total $410,000 revealed on-chain.
-- Frontend `web/`: Vite 8 + React 19 + Tailwind v4 + viem + Zama SDK. Pages: Landing, Programs, Create, ProgramDetail,
-  Auditor, Evidence. Wallet connect via injected EIP-1193. Build, typecheck and Hallmark lint clean.
+- Wallet set: 5 test wallets (supplier, buyer A/B/C, auditor) on BSC testnet, funded with tBNB for gas. Keys live in `secrets/wallets.testnet.json` (git-ignored, testnet only).
+- Tooling: `tools/gen-wallets.mjs` (wallet generator), `tools/wallets/send.mjs` (tBNB transfers), `tools/gen-abi.mjs` (API ABI generator).
+- Contract `contracts/contracts/Sotto.sol`: encrypted tier programmes (max 8 tiers), buyer registration, encrypted volume submission,
+  per-buyer rebate computation on ciphertext, public reveal of the programme total only (KMS signature checked), buyer-only auditor
+  grants with expiry, confidential rebate payout (`payRebate`, supplier only, once per buyer). No owner or admin function.
+- Token `contracts/contracts/ConfidentialUSDMock.sol`: minimal testnet confidential token (cUSD, 2 decimals, encrypted balances and
+  transfers, transfer amount clamped to the balance on ciphertext). Labelled as a test double, not a production stablecoin.
+- 12 contract tests pass locally (FHE mock environment): 8 for the engine, 4 for the payout.
+- Deployment #4 is current: Sotto `0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb`, cUSD `0x14C4e4C1B2bc7f96931211BB7Da9728A700541B5`
+  (see `deployments/bscTestnet.md`).
+- Real Zama FHE end-to-end run on testnet, including payout (see `docs/e2e-bsc-testnet.md`).
+- API `api/`: Hono on Vercel functions, read-only, no database: `/api/health`, `/api/programmes`, `/api/programmes/:id`,
+  `/api/programmes/:id/grants`, `/api/programmes/:id/grant/:buyer/:auditor`, `/api/programmes/:id/report.json`,
+  `/api/programmes/:id/report.csv`, `/api`. Tests in `api/src/report.test.ts`.
+- Frontend `web/`: Vite + React 19 + Tailwind v4 + viem + Zama SDK. Pages: Landing, Programs, Create, Programme detail
+  (ledger, buyer and supplier panels, rebate payout, cUSD balance decrypt, CSV export), Auditor, Scenario Sandbox, Attack lab,
+  Evidence. Wallet connect via injected EIP-1193. Typecheck, build and Hallmark lint clean.
+- Code pushed to https://github.com/Agent0xsophia/Sotto (public, branch `master`).
 
 ## Next
 
-1. Backend (Hono, free tier): indexer for programmes, grant registry enforced at the API layer, public REST API + typed SDK.
-2. Confidential payout: confidential stablecoin (ERC-7984) rebate payment from the supplier.
-3. Scenario Sandbox and adversarial scenario page in the frontend.
-4. Vercel deploy of `web/`, backend deploy, end-to-end test from the deployed site.
-5. Push to GitHub (needs `gh` login as Agent0xsophia), video script, README polish, final QA against the rubric.
+1. Deploy `web/` and `api/` to Vercel (needs the owner's Vercel login), set `VITE_API_URL`, run the flow from the deployed site.
+2. Demo video script, README polish, final QA against the hackathon rubric.
 
 ## Blockers / risks
 
-- USDCMock public mint on BSC testnet: unverified. Fallback: deploy our own test token plus confidential wrapper.
-- FHEVM ACL grants cannot expire on-chain; expiry is recorded and enforced by our API layer (DECISIONS.md D5).
-- Push to GitHub: needs authentication from this PC (no `gh` CLI installed yet).
+- FHEVM ACL grants cannot expire on-chain; expiry is recorded and enforced by the API and the app (DECISIONS.md D5).
+- The testnet payout token is a minimal custom test token (the official confidential stablecoin package requires a newer
+  `@fhevm/solidity` than the hackathon toolchain ships).
+- Public testnet RPCs prune old blocks, so log scans are limited to the most recent ~40k blocks (deployment, submissions and
+  grants for recent programmes are still covered).
 
 ## Environment notes (Windows)
 
-- Git needs `safe.directory` for the repo when run from the sandbox user (set via `GIT_CONFIG_*` env vars).
-- Never edit source files with PowerShell `Set-Content` / `.Replace` on text with non-ASCII characters: use Node scripts in `tools/`.
+- Git needs `safe.directory` for the repo when run from the sandbox user (set via `tools/git.ps1` with a private `HOME`).
+- Never edit source files with PowerShell `Set-Content` / inline `node -e` with quotes: write a `.mjs` script in `tools/` instead.
 - PowerShell 5 `Invoke-WebRequest` TLS is broken; use Node `fetch` in `.mjs` scripts.
+- New PowerShell shells may block `npm.ps1` and `npx.ps1`; use `npm.cmd` and `npx.cmd`.
+- Ignition confirmations: set `HARDHAT_IGNITION_CONFIRM_DEPLOYMENT=true` and `HARDHAT_IGNITION_CONFIRM_RESET=true`.

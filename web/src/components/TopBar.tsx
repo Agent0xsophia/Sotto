@@ -9,6 +9,7 @@ const links = [
   { to: "/create", label: "New program" },
   { to: "/sandbox", label: "Sandbox" },
   { to: "/auditor", label: "Auditor" },
+  { to: "/attack", label: "Attack lab" },
   { to: "/evidence", label: "Evidence" },
 ];
 

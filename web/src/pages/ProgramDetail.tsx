@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Lock, Unlock, Check, Download } from "lucide-react";
+import { Lock, Unlock, Check, Download, Banknote } from "lucide-react";
 import { useWallet } from "../lib/wallet";
-import { write, SOTTO_ADDRESS, sottoAbi, publicClient, usd, shortAddr, EXPLORER } from "../lib/chain";
-import { getSdk, encryptUint64s, decryptOne, decryptPublic, friendlyError } from "../lib/zama";
+import { write, SOTTO_ADDRESS, CUSD_ADDRESS, cusdAbi, sottoAbi, publicClient, usd, token, shortAddr, EXPLORER } from "../lib/chain";
+import { getSdk, encryptUint64s, decryptOne, decryptPublic, decryptBalance, friendlyError } from "../lib/zama";
 import { useProgram, useBuyers, programState, timeLeft } from "../lib/programs";
 import { API_URL, clientCsv, downloadText, hasApi } from "../lib/api";
 import { Button, Panel, ErrorBox, Skeleton, Cipher, Status, Notice, Field } from "../components/ui";
@@ -103,12 +103,13 @@ export default function ProgramDetail() {
                   <th className="py-2 pr-4 font-normal">Buyer</th>
                   <th className="py-2 pr-4 font-normal">Submitted</th>
                   <th className="py-2 pr-4 font-normal">Volume</th>
-                  <th className="py-2 font-normal">Rebate</th>
+                  <th className="py-2 pr-4 font-normal">Rebate</th>
+                  <th className="py-2 font-normal">Payout</th>
                 </tr>
               </thead>
               <tbody>
                 {buyers.data!.map((b) => (
-                  <BuyerRow key={b} programId={id} buyer={b} mine={same(b, address)} run={run} busy={busy} />
+                  <BuyerRow key={b} programId={id} buyer={b} mine={same(b, address)} supplier={!!isSupplier} run={run} busy={busy} />
                 ))}
               </tbody>
             </table>
@@ -124,6 +125,7 @@ export default function ProgramDetail() {
         {isSupplier ? (
           <Panel title="Supplier controls">
             <SupplierControls id={id} closed={closed} finalized={p.finalized} run={run} busy={busy} send={send} />
+            <TokenWallet />
           </Panel>
         ) : (
           <Panel title="About this programme">
@@ -136,6 +138,7 @@ export default function ProgramDetail() {
         {isBuyer ? (
           <Panel title="Your buyer panel">
             <BuyerControls id={id} buyer={address!} open={!closed} run={run} busy={busy} send={send} />
+            <TokenWallet />
           </Panel>
         ) : !address ? (
           <Panel title="Sign in">
@@ -152,14 +155,16 @@ export default function ProgramDetail() {
   );
 }
 
-function BuyerRow({ programId, buyer, mine, run, busy }: { programId: bigint; buyer: `0x${string}`; mine: boolean; run: (k: string, fn: () => Promise<void>) => Promise<void>; busy?: string }) {
+type RowState = { joined: boolean; computed: boolean; volumeHandle: `0x${string}`; rebateHandle: `0x${string}`; paid: boolean; paidToken: `0x${string}` };
+function BuyerRow({ programId, buyer, mine, supplier, run, busy }: { programId: bigint; buyer: `0x${string}`; mine: boolean; supplier: boolean; run: (k: string, fn: () => Promise<void>) => Promise<void>; busy?: string }) {
   const { walletClient } = useWallet();
   const [rebate, setRebate] = useState<bigint>();
-  const [state, setState] = useState<{ joined: boolean; computed: boolean; volumeHandle: `0x${string}`; rebateHandle: `0x${string}` }>();
-  useMemo(() => {
-    void publicClient.readContract({ address: SOTTO_ADDRESS, abi: sottoAbi, functionName: "getBuyer", args: [programId, buyer] }).then((r) => setState({ joined: r[0], computed: r[1], volumeHandle: r[2], rebateHandle: r[3] }));
-  }, [programId, buyer]);
-  if (!state) return <tr><td colSpan={4}><Skeleton rows={1} /></td></tr>;
+  const [state, setState] = useState<RowState>();
+  const load = () => {
+    void publicClient.readContract({ address: SOTTO_ADDRESS, abi: sottoAbi, functionName: "getBuyer", args: [programId, buyer] }).then((r) => setState({ joined: r[0], computed: r[1], volumeHandle: r[2], rebateHandle: r[3], paid: r[4], paidToken: r[5] }));
+  };
+  useMemo(load, [programId, buyer]);
+  if (!state) return <tr><td colSpan={5}><Skeleton rows={1} /></td></tr>;
   const canDecrypt = mine; // own rebate only; the auditor path lives on the Auditor page
   return (
     <tr className="border-b border-[var(--line)]">
@@ -174,6 +179,26 @@ function BuyerRow({ programId, buyer, mine, run, busy }: { programId: bigint; bu
             </Button>
           ) : <Cipher label="rebate" />
         ) : <span className="text-[var(--muted)]">not yet</span>}
+      </td>
+      <td className="py-3">
+        {state.paid ? (
+          <span className="inline-flex items-center gap-1 text-[var(--ok)]"><Check size={16} aria-hidden /> paid</span>
+        ) : state.computed && supplier ? (
+          <Button
+            variant="ghost"
+            className="h-8 px-3 text-xs"
+            loading={busy === `pay-${buyer}`}
+            onClick={() => void run(`pay-${buyer}`, async () => {
+              const hash = await write(walletClient!, { functionName: "payRebate", args: [programId, buyer, CUSD_ADDRESS] });
+              await publicClient.waitForTransactionReceipt({ hash });
+              load();
+            })}
+          >
+            <Banknote size={14} aria-hidden /> Pay rebate
+          </Button>
+        ) : (
+          <span className="text-[var(--muted)]">not yet</span>
+        )}
       </td>
     </tr>
   );
@@ -247,7 +272,7 @@ function BuyerControls({ id, buyer, open, run, busy, send }: { id: bigint; buyer
   return (
     <div className="flex flex-col gap-4 text-sm">
       {state?.computed ? (
-        <Notice tone="ok">Your volume is sealed and your rebate is computed. Use “Decrypt mine” in the ledger.</Notice>
+        <Notice tone="ok">Your volume is sealed and your rebate is computed. Use “Decrypt mine” in the ledger, and check your cUSD balance below.</Notice>
       ) : !open ? (
         <Notice>Submissions are closed.</Notice>
       ) : (
@@ -286,4 +311,53 @@ async function sendGrant(walletClient: NonNullable<ReturnType<typeof useWallet>[
   const hash = await write(walletClient, { functionName: "grantAuditor", args: [id, buyer, auditor, until] });
   await publicClient.waitForTransactionReceipt({ hash });
   void EXPLORER;
+}
+
+/** Confidential token balance: decrypted only in this browser, for this wallet. */
+function TokenWallet() {
+  const { walletClient, address } = useWallet();
+  const [balance, setBalance] = useState<bigint>();
+  const [err, setErr] = useState<string>();
+  const [busy, setBusy] = useState(false);
+  const [payer, setPayer] = useState<string>();
+  return (
+    <div className="mt-4 border-t border-[var(--line)] pt-4 text-sm">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <span className="font-medium">cUSD balance</span>
+          <p className="text-xs text-[var(--muted)]">Testnet confidential token. The chain stores the balance encrypted; only your wallet can open it.</p>
+        </div>
+        {balance !== undefined ? (
+          <span className="data text-lg">{token(balance)}</span>
+        ) : (
+          <Button
+            variant="ghost"
+            className="h-8 px-3 text-xs"
+            loading={busy}
+            disabled={!walletClient || !address}
+            onClick={() => {
+              setErr(undefined);
+              setBusy(true);
+              void (async () => {
+                try {
+                  setBalance(await decryptBalance(getSdk(walletClient!), address!, CUSD_ADDRESS));
+                  setPayer((await publicClient.readContract({ address: CUSD_ADDRESS, abi: cusdAbi, functionName: "lastPayer", args: [address!] })) as string);
+                } catch (e) {
+                  setErr(friendlyError(e));
+                } finally {
+                  setBusy(false);
+                }
+              })();
+            }}
+          >
+            <Unlock size={14} aria-hidden /> Decrypt my balance
+          </Button>
+        )}
+      </div>
+      {payer && payer !== "0x0000000000000000000000000000000000000000" && (
+        <p className="mt-2 text-xs text-[var(--muted)]">Last payment received from <span className="data">{shortAddr(payer)}</span></p>
+      )}
+      {err && <p className="mt-2 text-xs text-[var(--danger)]">{err}</p>}
+    </div>
+  );
 }

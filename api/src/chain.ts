@@ -54,8 +54,8 @@ export async function readBuyers(id: bigint) {
 }
 
 export async function readBuyer(id: bigint, buyer: Address) {
-  const r = (await client.readContract({ address: CONTRACT, abi: sottoAbi, functionName: "getBuyer", args: [id, buyer] })) as readonly [boolean, boolean, `0x${string}`, `0x${string}`];
-  return { joined: r[0], computed: r[1], volumeHandle: r[2], rebateHandle: r[3] };
+  const r = (await client.readContract({ address: CONTRACT, abi: sottoAbi, functionName: "getBuyer", args: [id, buyer] })) as readonly [boolean, boolean, `0x${string}`, `0x${string}`, boolean, Address];
+  return { joined: r[0], computed: r[1], volumeHandle: r[2], rebateHandle: r[3], paid: r[4], paidToken: r[5] };
 }
 
 export async function readGrantActive(id: bigint, buyer: Address, auditor: Address) {

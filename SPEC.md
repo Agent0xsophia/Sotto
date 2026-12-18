@@ -90,6 +90,6 @@ A small Node service (Hono) on a free host, with these jobs:
 
 | Layer | What |
 |---|---|
-| Unit and integration | `contracts/test/Sotto.test.ts`, 8 tests on the FHE mock coprocessor: tier maths, per-buyer privacy, total-only reveal, submit rules, out-of-range volumes, grants and revocation, empty programme |
+| Unit and integration | `contracts/test/Sotto.test.ts` and `contracts/test/Settlement.test.ts`, 12 tests on the FHE mock coprocessor: tier maths, per-buyer privacy, total-only reveal, submit rules, out-of-range volumes, grants and revocation, empty programme |
 | Real network | `contracts/scripts/e2e-testnet.mjs`, full flow against BSC testnet with real relayer and KMS, see `docs/e2e-bsc-testnet.md` |
 | Build | `tsc -b`, `vite build`, Hallmark sloplint |

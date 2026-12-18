@@ -22,9 +22,9 @@ Instructions for any agent (human or AI) working in this repository. Read this b
 
 ```bash
 cd contracts
-npm test                                   # 8 FHE mock tests
-npx hardhat ignition deploy ignition/modules/Sotto.ts --network bscTestnet   # pipe "y" for the confirm prompt
-node scripts/e2e-testnet.mjs               # real testnet E2E, waits for the deadline (~150 s)
+npm test                                   # 12 FHE mock tests (Sotto + settlement)
+$env:HARDHAT_IGNITION_CONFIRM_DEPLOYMENT="true"; npx hardhat ignition deploy ignition/modules/Sotto.ts --network bscTestnet --deployment-id Sotto --reset
+node scripts/e2e-testnet.mjs               # real testnet E2E incl. payout, waits for the deadline (420 s)
 
 cd ../web
 npx tsc -b && npm run build                # must both be clean
@@ -36,7 +36,8 @@ node C:/Users/user/.agents/skills/hallmark/scripts/sloplint.mjs src --scope app 
 
 - PowerShell 5 `Invoke-WebRequest` TLS fails; use Node `fetch` in `.mjs` files.
 - `Set-Content -Encoding UTF8` writes a BOM that breaks esbuild and solc; write files with Node.
-- Ignition asks "Confirm deploy to network bscTestnet (97)? (y/n)" and hangs silently in non-interactive shells; pipe `"y" |`.
+- Ignition asks "Confirm deploy to network bscTestnet (97)? (y/n)" and "Confirm reset ...?" and hangs silently in non-interactive shells; piping `y` does not work. Set `HARDHAT_IGNITION_CONFIRM_DEPLOYMENT=true` and `HARDHAT_IGNITION_CONFIRM_RESET=true` instead.
+- New PowerShell shells may block `npm.ps1`/`npx.ps1` (execution policy). Use `npm.cmd` and `npx.cmd`.
 - Git commands need `safe.directory` for the repo (the sandbox user differs from the repo owner); set `GIT_CONFIG_*` env vars.
 - BSC testnet RPC that works: `https://bsc-testnet-rpc.publicnode.com`.
 

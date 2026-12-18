@@ -57,6 +57,15 @@ void describe('Sotto confidential payout', async function () {
     await assert.rejects(sotto.write.payRebate([id, addr(buyerA), token.address], { account: supplier.account }), /already paid/);
   });
 
+  void it('only the supplier of the programme can trigger a rebate payout', async function () {
+    const id = await program();
+    const mint = await encryptFor(500_000n * DOLLAR, addr(supplier), token.address);
+    await token.write.mint([sotto.address, mint.externalEuint64, mint.inputProof], { account: supplier.account });
+    await assert.rejects(sotto.write.payRebate([id, addr(buyerA), token.address], { account: buyerA.account }), /only supplier/);
+    await assert.rejects(sotto.write.payRebate([id, addr(buyerA), token.address], { account: buyerB.account }), /only supplier/);
+    const [, , , , paid] = await sotto.read.getBuyer([id, addr(buyerA)]);
+    assert.equal(paid, false);
+  });
   void it('never lets a transfer exceed the balance: the amount that moves is clamped on ciphertext', async function () {
     const mint = await encryptFor(50n * DOLLAR, addr(buyerB), token.address);
     await token.write.mint([addr(buyerB), mint.externalEuint64, mint.inputProof], { account: buyerB.account });

@@ -10,7 +10,8 @@ Tagline: rebates without the reveal.
 
 | Item | Value |
 |---|---|
-| Contract `Sotto` | [`0x8E5133F15f7D6f20619890790499c9ec40a8Df1A`](https://testnet.bscscan.com/address/0x8E5133F15f7D6f20619890790499c9ec40a8Df1A) |
+| Contract `Sotto` | [`0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb`](https://testnet.bscscan.com/address/0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb) |
+| Payout token `cUSD` | [`0x14C4e4C1B2bc7f96931211BB7Da9728A700541B5`](https://testnet.bscscan.com/address/0x14C4e4C1B2bc7f96931211BB7Da9728A700541B5), a testnet confidential token (balances and transfers are ciphertexts) |
 | Chain | BNB Smart Chain testnet, chain id 97 |
 | Real FHE run | programme #1, tiers 2/4/6%, buyers $500k/$2.5M/$5M, public total **$410,000**, each buyer decrypts only its own rebate |
 | Evidence | [docs/e2e-bsc-testnet.md](docs/e2e-bsc-testnet.md), and the in-app Evidence page |
@@ -25,17 +26,20 @@ Every transaction hash in the app and in the evidence document is a real testnet
 3. **The contract computes on ciphertexts.** Per buyer it selects the highest tier reached (`FHE.select`, `FHE.ge`) and multiplies by the encrypted rate. The rebate and the running total are encrypted `euint64` handles.
 4. **Access is explicit.** Each buyer's rebate is `FHE.allow`ed to that buyer and to the contract. Nothing is allowed to the supplier or to other buyers.
 5. **Reveal only the total.** After the deadline anyone calls `finalize`, then `revealTotal` with the KMS decryption proof; the contract checks the signatures and stores the public total.
-6. **Selective disclosure.** A buyer may grant an auditor time-boxed read access to its own rebate, and revoke it. The expiry is recorded on-chain; because FHE permissions are permanent, the app enforces the window when it serves decryption.
+6. **Confidential payout.** The supplier pays each computed rebate with `payRebate`; the contract hands the encrypted rebate to the token contract, which transfers it on ciphertext. The buyer's cUSD balance is encrypted; only the buyer can open it. Only the supplier of the programme can trigger a payout, and each rebate is paid once.
+7. **Selective disclosure.** A buyer may grant an auditor time-boxed read access to its own rebate, and revoke it. The expiry is recorded on-chain; because FHE permissions are permanent, the app enforces the window when it serves decryption.
 
 ## Repository layout
 
 | Path | What |
 |---|---|
 | `contracts/contracts/Sotto.sol` | The contract: programmes, encrypted tiers, buyers, volumes, rebates, finalisation, total reveal, auditor grants |
-| `contracts/test/Sotto.test.ts` | Hardhat tests (8 passing) on the FHE mock coprocessor |
+| `contracts/test/Sotto.test.ts`, `contracts/test/Settlement.test.ts` | Hardhat tests (12 passing) on the FHE mock coprocessor: tier maths, privacy, reveal, grants, and the confidential payout |
+| `contracts/contracts/ConfidentialUSDMock.sol` | Testnet confidential token (cUSD, 2 decimals) used for payouts. A minimal, clearly labelled test double, not a production stablecoin |
+| `api/` | Read-only API (Hono on Vercel functions): programmes, buyers, grants, JSON and CSV reports |
 | `contracts/ignition/modules/Sotto.ts` | Deployment module (`bscTestnet`) |
 | `contracts/scripts/e2e-testnet.mjs` | Real end-to-end run against BSC testnet, prints every hash |
-| `web/` | React 19 + Vite + Tailwind v4 + viem frontend |
+| `web/` | React 19 + Vite + Tailwind v4 + viem frontend: Landing, Programs, Create, Programme detail (ledger, buyer and supplier panels, payout), Auditor, Scenario Sandbox, Attack lab, Evidence |
 | `docs/`, `deployments/` | Evidence, deployment record |
 | `PRODUCT_PLAN.md`, `SPEC.md`, `DECISIONS.md`, `PROGRESS.md`, `AGENTS.md` | Plan, specification, decision log, status, agent notes |
 
@@ -69,7 +73,9 @@ node contracts/scripts/e2e-testnet.mjs
 
 - No private keys, seeds or relayer secrets are in this repository. Local scripts read keys from `secrets/`, which is git-ignored.
 - Volumes and tiers are encrypted in the browser. The chain stores handles and ciphertexts only; the evidence page shows the calldata that proves no plaintext volume was posted.
-- The contract owner cannot read buyer volumes; ownership only gates upgrades of the deployment process, not the data.
+- The contract has no owner or admin function: nobody, including the deployer, can read a volume or a per-buyer rebate, change tiers after creation, or move funds.
+- The payout token on testnet is a minimal test token; a production system would use an audited confidential stablecoin (ERC-7984).
+- Attack lab: the Attack lab page runs these attacks live against the deployed contract as dry runs (eth_call) and with the Zama relayer, and reports what happens.
 - What still leaks by design: wallet addresses, timing, the number of buyers, and the final total. These are stated in the app rather than hidden.
 - The volume an encrypted submission represents is attested by the buyer's wallet. Sotto does not yet verify off-chain invoices. See `SPEC.md` for the limits list.
 

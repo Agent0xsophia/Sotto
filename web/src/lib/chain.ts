@@ -6,11 +6,11 @@ export const RPC_URL = "https://bsc-testnet-rpc.publicnode.com";
 
 /** Deployed Sotto contract on BNB Smart Chain testnet (chain 97). */
 export const SOTTO_ADDRESS = (import.meta.env.VITE_SOTTO_ADDRESS ??
-  "0x8E5133F15f7D6f20619890790499c9ec40a8Df1A") as `0x${string}`;
+  "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb") as `0x${string}`;
 
 /** Testnet confidential stablecoin (ConfidentialUSDMock), balances and transfers encrypted. */
 export const CUSD_ADDRESS = (import.meta.env.VITE_CUSD_ADDRESS ??
-  "0xC4FEDD9305327B88B706270046462E1154aAA590") as `0x${string}`;
+  "0x14C4e4C1B2bc7f96931211BB7Da9728A700541B5") as `0x${string}`;
 
 export const cusdAbi = parseAbi([
   "function mint(address to, externalEuint64 amount, bytes inputProof)",
@@ -58,6 +58,9 @@ export const usd = (cents: bigint | number) =>
   "$" + (Number(cents) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 });
 
 export const shortAddr = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
+/** cUSD has 2 decimals (cents), same unit as Sotto rebates. */
+export const token = (cents: bigint | number) =>
+  (Number(cents) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " cUSD";
 
 /** Loose writer: keeps viem chain-typing out of page code. */
 export async function write(

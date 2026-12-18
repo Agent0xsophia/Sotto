@@ -640,4 +640,4 @@ export const sottoAbi = [
     "type": "function"
   }
 ] as const;
-export const SOTTO_ADDRESS = '0x8E5133F15f7D6f20619890790499c9ec40a8Df1A' as const;
+export const SOTTO_ADDRESS = '0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb' as const;

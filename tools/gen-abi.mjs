@@ -6,7 +6,7 @@ const abi = art.abi.filter((x) => x.type === 'event' || keep.has(x.name));
 fs.mkdirSync(`${root}/api/src`, { recursive: true });
 fs.writeFileSync(
   `${root}/api/src/abi.ts`,
-  `// Generated from contracts/artifacts (Sotto.sol) by tools/gen-abi.mjs. Do not edit by hand.\nexport const sottoAbi = ${JSON.stringify(abi, null, 2)} as const;\nexport const SOTTO_ADDRESS = '0x8E5133F15f7D6f20619890790499c9ec40a8Df1A' as const;\n`,
+  `// Generated from contracts/artifacts (Sotto.sol) by tools/gen-abi.mjs. Do not edit by hand.\nexport const sottoAbi = ${JSON.stringify(abi, null, 2)} as const;\nexport const SOTTO_ADDRESS = '0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb' as const;\n`,
   'utf8',
 );
 console.log('abi entries', abi.length, [...new Set(abi.map((x) => x.type + ':' + (x.name ?? '')))].join(' '));
