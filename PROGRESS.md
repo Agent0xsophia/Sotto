@@ -4,6 +4,8 @@ Name: **Sotto** (S-O-T-T-O). Sponsor: Zama Protocol on BNB Smart Chain testnet. 
 
 ## Done
 
+- 18 Dec 2026: hosted on Vercel (web https://sotto-web-eight.vercel.app, API https://sotto-api-ten.vercel.app, smoke test clean). Browser wallet-flow E2E PASS on programme #9 (`docs/wallet-flow.md`). Fixed: no-wallet dialog, no-refresh after reveal and pay.
+
 - Wallet set: 5 test wallets (supplier, buyer A/B/C, auditor) on BSC testnet, funded with tBNB for gas. Keys live in `secrets/wallets.testnet.json` (git-ignored, testnet only).
 - Tooling: `tools/gen-wallets.mjs` (wallet generator), `tools/wallets/send.mjs` (tBNB transfers), `tools/gen-abi.mjs` (API ABI generator).
 - Contract `contracts/contracts/Sotto.sol`: encrypted tier programmes (max 8 tiers), buyer registration, encrypted volume submission,

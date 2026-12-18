@@ -55,7 +55,7 @@ export default function Evidence() {
           <ul className="flex flex-col gap-2 text-sm">
             {run.decrypted.map(([b, v]) => <li key={b} className="flex justify-between"><span>{b}</span><span className="data">{v}</span></li>)}
           </ul>
-          <p className="mt-3 text-xs text-[var(--muted)]">Only the owner of each value could decrypt it. The supplier never saw these numbers. The cUSD balance was decrypted by the buyer's own wallet only.</p>
+          <p className="mt-3 text-xs text-[var(--muted)]">Only the owner of each value could decrypt it. The supplier never saw these numbers. The cUSD balance was decrypted by the buyer’s own wallet only.</p>
         </Panel>
         <Panel title="Refused by the protocol">
           <ul className="flex list-disc flex-col gap-2 pl-5 text-sm">

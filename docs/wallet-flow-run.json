@@ -1,0 +1,139 @@
+{
+  "startedAt": "2026-12-18T13:24:35.920Z",
+  "url": "https://sotto-web-eight.vercel.app",
+  "steps": [
+    {
+      "name": "wallet detected as supplier (eth_accounts on load)",
+      "at": "2026-12-18T13:24:42.872Z",
+      "address": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A"
+    },
+    {
+      "name": "form filled",
+      "at": "2026-12-18T13:24:44.348Z",
+      "deadlineDays": "0.003",
+      "buyer": "0xb5c997d576d3db0633AF268D4b5B48649096622e"
+    },
+    {
+      "name": "browser encryption started (Zama SDK)",
+      "at": "2026-12-18T13:24:44.454Z"
+    },
+    {
+      "name": "programme created",
+      "at": "2026-12-18T13:25:42.009Z",
+      "id": 9
+    },
+    {
+      "name": "on-chain state after create",
+      "at": "2026-12-18T13:25:45.637Z",
+      "supplier": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A",
+      "deadline": 1797600543,
+      "tierCount": 3,
+      "buyerCount": 1
+    },
+    {
+      "name": "buyer submitted sealed volume",
+      "at": "2026-12-18T13:26:40.284Z",
+      "volume": "2000000"
+    },
+    {
+      "name": "buyer decrypted own rebate",
+      "at": "2026-12-18T13:26:50.821Z",
+      "rebate": "$80,000"
+    },
+    {
+      "name": "buyer decrypted cUSD balance before payout",
+      "at": "2026-12-18T13:26:56.856Z",
+      "balance": "160,000.00 cUSD"
+    },
+    {
+      "name": "waiting 135s for the deadline",
+      "at": "2026-12-18T13:26:56.856Z"
+    },
+    {
+      "name": "supplier closed programme",
+      "at": "2026-12-18T13:29:18.317Z"
+    },
+    {
+      "name": "total revealed publicly",
+      "at": "2026-12-18T13:29:30.482Z",
+      "total": "$80,000"
+    },
+    {
+      "name": "supplier paid the rebate",
+      "at": "2026-12-18T13:29:33.525Z"
+    },
+    {
+      "name": "on-chain revealed total",
+      "at": "2026-12-18T13:29:33.765Z",
+      "cents": 8000000,
+      "revealed": true,
+      "finalized": true
+    },
+    {
+      "name": "buyer decrypted cUSD balance after payout",
+      "at": "2026-12-18T13:29:42.429Z",
+      "balance": "240,000.00 cUSD",
+      "before": "160,000.00 cUSD"
+    },
+    {
+      "name": "API report.csv for the new programme",
+      "at": "2026-12-18T13:29:47.159Z",
+      "lines": 3
+    }
+  ],
+  "txs": [
+    {
+      "from": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A",
+      "hash": "0xe35e714e915b5c551c0ac35717d49b4de70e410e8bf7a98f7a84771e691a56e4",
+      "to": "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb",
+      "fn": "0x86ba15b0",
+      "at": "2026-12-18T13:25:38.271Z"
+    },
+    {
+      "from": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A",
+      "hash": "0xdd8ea5ffb1cd6ef12399f8de20ce05f92fc2462a65cd36ef140c8b4f7f0f9b87",
+      "to": "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb",
+      "fn": "0xef2a1747",
+      "at": "2026-12-18T13:25:40.696Z"
+    },
+    {
+      "from": "0xb5c997d576d3db0633AF268D4b5B48649096622e",
+      "hash": "0x6a419a45bc0777fc945f91684f17e139f6e5ae1a2fb75e161c0f4566be032200",
+      "to": "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb",
+      "fn": "0x0ac171d3",
+      "at": "2026-12-18T13:26:38.337Z"
+    },
+    {
+      "from": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A",
+      "hash": "0x7e60be999140b73d5e5eaba3aefa0c1211390e8f39d40f79ee8ae62876c15614",
+      "to": "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb",
+      "fn": "0x05261aea",
+      "at": "2026-12-18T13:29:16.415Z"
+    },
+    {
+      "from": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A",
+      "hash": "0x038fb1c9b25adc30072cb933e3c601bfb4500a5e5ec12c6b9bcd43289af9995d",
+      "to": "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb",
+      "fn": "0x4842b909",
+      "at": "2026-12-18T13:29:24.660Z"
+    },
+    {
+      "from": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A",
+      "hash": "0x72ba4e790479ce33ad37b4293e30d27db62929622eab4b7247cadab3b82f1438",
+      "to": "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb",
+      "fn": "0x34d99b1d",
+      "at": "2026-12-18T13:29:31.259Z"
+    }
+  ],
+  "errors": [],
+  "programId": 9,
+  "deadline": 1797600543,
+  "buyerRebate": "$80,000",
+  "buyerBalanceBefore": "160,000.00 cUSD",
+  "revealedTotal": 8000000,
+  "buyerBalance": "240,000.00 cUSD",
+  "csvLines": 3,
+  "buyerBalanceDelta": "80,000.00 cUSD",
+  "passed": true,
+  "finishedAt": "2026-12-18T13:29:47.649Z"
+}

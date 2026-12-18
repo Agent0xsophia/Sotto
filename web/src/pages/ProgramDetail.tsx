@@ -35,6 +35,7 @@ export default function ProgramDetail() {
     try {
       if (!walletClient || !address) throw new Error("Connect a wallet first.");
       await fn();
+      await Promise.all([prog.refetch(), buyers.refetch()]);
     } catch (e) {
       setError(friendlyError(e));
     } finally {

@@ -15,7 +15,7 @@ Read `AGENTS.md`, then this file. Owner: Aje oluwasun Isaac. Sponsor: Zama Proto
 ## Next steps in priority order
 
 1. Hosted on Vercel (done). Web https://sotto-web-eight.vercel.app, API https://sotto-api-ten.vercel.app (Vercel account wealthheritageenterprise-1736, projects sotto-web and sotto-api, deployment protection off for these two projects only). Vercel env `VITE_API_URL` is set for production. Redeploy with `web/../.vercel-cli/node_modules/.bin/vercel.cmd deploy --prod --yes` from `web/` or `api/`, then run `node tools/vercel-open.mjs` (turns protection off again for new deployments if Vercel re-applies it). Smoke test: `node tools/check-deploy.mjs https://sotto-web-eight.vercel.app https://sotto-api-ten.vercel.app`.
-2. Drive the real browser wallet flow end to end: connect, create, submit, decrypt, grant, pay, reveal. Needs a browser wallet; ask the owner.
+2. Browser wallet flow on the deployed site: done, PASS (18 Dec 2026, programme #9). `node tools/wallet-flow.mjs` drives headless Chrome with an injected EIP-1193 wallet that signs with the test wallets. It creates a programme, a buyer seals $2M, decrypts the $80,000 rebate, waits for the deadline, supplier closes, reveals, pays, and the buyer decrypts +80,000.00 cUSD. Evidence: `docs/wallet-flow.md`. Not covered: a real MetaMask extension (none on this PC). Fixed along the way: the page did not refresh after Reveal total or Pay rebate (ProgramDetail now refetches after every action).
 3. Confirm the Attack lab checks report "Blocked" against the live contract.
 4. Visual polish of Programme detail and the other pages (less table look, more story), mobile check, dark mode, contrast.
 5. Demo video script and Hackathon (HackQuest) submission.
@@ -27,6 +27,7 @@ Read `AGENTS.md`, then this file. Owner: Aje oluwasun Isaac. Sponsor: Zama Proto
 - The payout token is a minimal custom test token, not an audited ERC-7984 stablecoin.
 - The API scans recent blocks only (public RPCs prune history, about the last 40k blocks).
 - No audit, no CI, no frontend tests.
+- Wallet flow is tested with an injected wallet shim, not a real MetaMask extension.
 - Earlier self-rating: 61 out of 100, main gaps: not hosted, wallet flow never tested in a real browser, no video.
 
 ## Gotchas on this PC
