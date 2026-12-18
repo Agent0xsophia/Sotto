@@ -1,6 +1,6 @@
 # Testnet end-to-end run (real Zama FHE, BSC testnet)
 
-Contract: `0x529d7447f2881666A854A896982db1Cc8F816Ac4` ([BscScan](https://testnet.bscscan.com/address/0x529d7447f2881666A854A896982db1Cc8F816Ac4))
+Contract: `0x8E5133F15f7D6f20619890790499c9ec40a8Df1A` ([BscScan](https://testnet.bscscan.com/address/0x8E5133F15f7D6f20619890790499c9ec40a8Df1A))
 Run: 18 December 2026, programme #0.
 
 This is a REAL run: the output below was produced by `contracts/scripts/e2e-testnet.mjs` against BNB Smart Chain testnet (chain 97) with the Zama testnet relayer and KMS. It was produced after the auditor-grant rule was tightened so that only the buyer can open its own rebate to someone else (decision D8).

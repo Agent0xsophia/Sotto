@@ -13,8 +13,10 @@ import { bscTestnet as fheBsc } from '@zama-fhe/sdk/chains';
 import { node } from '@zama-fhe/sdk/node';
 
 const RPC = 'https://bsc-testnet-rpc.publicnode.com';
-const SOTTO = '0x529d7447f2881666A854A896982db1Cc8F816Ac4';
+const SOTTO = '0x8E5133F15f7D6f20619890790499c9ec40a8Df1A';
 const abi = JSON.parse(fs.readFileSync(new URL('../artifacts/contracts/Sotto.sol/Sotto.json', import.meta.url))).abi;
+const CUSD = '0xC4FEDD9305327B88B706270046462E1154aAA590';
+const tokenAbi = JSON.parse(fs.readFileSync(new URL('../artifacts/contracts/ConfidentialUSDMock.sol/ConfidentialUSDMock.json', import.meta.url))).abi;
 
 const wallets = JSON.parse(fs.readFileSync(new URL('../../secrets/wallets.testnet.json', import.meta.url))).wallets;
 const byId = Object.fromEntries(wallets.map((w) => [w.id, w]));
@@ -166,4 +168,19 @@ await write(supplier, 'revealTotal', [programId, total, pub.decryptionProof]);
 const final = await read('getProgram', [programId]);
 console.log('   on-chain revealedTotal', usd(final[5]));
 if (total !== 41_000_000n || final[5] !== 41_000_000n) throw new Error('total mismatch');
+
+// ---- 8. Confidential payout: the supplier funds Sotto with encrypted tokens, Sotto pays buyer-b's rebate
+console.log('8. confidential payout in cUSDmock (encrypted transfer)');
+const mint = await supplier.sdk.encrypt({ values: [{ value: 500_000_00n, type: 'euint64' }], contractAddress: CUSD, userAddress: supplier.address });
+const mintHash = await supplier.walletClient.writeContract({ address: CUSD, abi: tokenAbi, functionName: 'mint', args: [SOTTO, mint.encryptedValues[0], mint.inputProof] });
+console.log('  supplier: mint 500,000.00 to Sotto ->', mintHash);
+await waitReceipt(supplier, mintHash);
+const payHash = await supplier.walletClient.writeContract({ address: SOTTO, abi, functionName: 'payRebate', args: [programId, buyers[1].address, CUSD] });
+console.log('  supplier: payRebate buyer-b ->', payHash);
+await waitReceipt(supplier, payHash);
+const balHandle = await buyers[1].publicClient.readContract({ address: CUSD, abi: tokenAbi, functionName: 'confidentialBalanceOf', args: [buyers[1].address] });
+await buyers[1].sdk.permits.grantPermit([CUSD]);
+const bal = await buyers[1].sdk.decryption.decryptValues([{ encryptedValue: balHandle, contractAddress: CUSD }]);
+console.log(`   buyer-b decrypted token balance ${usd(bal[balHandle])} (expected $100,000)`);
+if (bal[balHandle] !== 10_000_000n) throw new Error('payout mismatch');
 console.log('\nSOTTO END-TO-END ON BSC TESTNET: PASS');

@@ -1,12 +1,12 @@
 import fs from 'node:fs';
 const root = 'C:/Users/user/Downloads/Rebaterail';
 const art = JSON.parse(fs.readFileSync(`${root}/contracts/artifacts/contracts/Sotto.sol/Sotto.json`, 'utf8'));
-const keep = new Set(['createProgram', 'addBuyer', 'submitVolume', 'grantAuditor', 'revokeAuditor', 'finalize', 'revealTotal', 'getProgram', 'getBuyer', 'getBuyers', 'isGrantActive', 'programCount', 'MAX_TIERS', 'MAX_VOLUME', 'auditorGrants']);
+const keep = new Set(['createProgram', 'addBuyer', 'submitVolume', 'grantAuditor', 'revokeAuditor', 'finalize', 'revealTotal', 'getProgram', 'getBuyer', 'getBuyers', 'isGrantActive', 'programCount', 'MAX_TIERS', 'MAX_VOLUME', 'auditorGrants', 'payRebate']);
 const abi = art.abi.filter((x) => x.type === 'event' || keep.has(x.name));
 fs.mkdirSync(`${root}/api/src`, { recursive: true });
 fs.writeFileSync(
   `${root}/api/src/abi.ts`,
-  `// Generated from contracts/artifacts (Sotto.sol) by tools/gen-abi.mjs. Do not edit by hand.\nexport const sottoAbi = ${JSON.stringify(abi, null, 2)} as const;\nexport const SOTTO_ADDRESS = '0x529d7447f2881666A854A896982db1Cc8F816Ac4' as const;\n`,
+  `// Generated from contracts/artifacts (Sotto.sol) by tools/gen-abi.mjs. Do not edit by hand.\nexport const sottoAbi = ${JSON.stringify(abi, null, 2)} as const;\nexport const SOTTO_ADDRESS = '0x8E5133F15f7D6f20619890790499c9ec40a8Df1A' as const;\n`,
   'utf8',
 );
 console.log('abi entries', abi.length, [...new Set(abi.map((x) => x.type + ':' + (x.name ?? '')))].join(' '));

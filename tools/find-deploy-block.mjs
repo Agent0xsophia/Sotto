@@ -1,6 +1,6 @@
 // Binary search the first block where the Sotto contract has code (its deploy block).
 const RPC = 'https://bsc-testnet-rpc.publicnode.com';
-const ADDR = process.argv[2] ?? '0x529d7447f2881666A854A896982db1Cc8F816Ac4';
+const ADDR = process.argv[2] ?? '0x8E5133F15f7D6f20619890790499c9ec40a8Df1A';
 let id = 0;
 const rpc = async (method, params) => {
   const r = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: ++id, method, params }) });

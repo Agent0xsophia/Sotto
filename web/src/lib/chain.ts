@@ -6,7 +6,18 @@ export const RPC_URL = "https://bsc-testnet-rpc.publicnode.com";
 
 /** Deployed Sotto contract on BNB Smart Chain testnet (chain 97). */
 export const SOTTO_ADDRESS = (import.meta.env.VITE_SOTTO_ADDRESS ??
-  "0x529d7447f2881666A854A896982db1Cc8F816Ac4") as `0x${string}`;
+  "0x8E5133F15f7D6f20619890790499c9ec40a8Df1A") as `0x${string}`;
+
+/** Testnet confidential stablecoin (ConfidentialUSDMock), balances and transfers encrypted. */
+export const CUSD_ADDRESS = (import.meta.env.VITE_CUSD_ADDRESS ??
+  "0xC4FEDD9305327B88B706270046462E1154aAA590") as `0x${string}`;
+
+export const cusdAbi = parseAbi([
+  "function mint(address to, externalEuint64 amount, bytes inputProof)",
+  "function confidentialTransfer(address to, externalEuint64 amount, bytes inputProof)",
+  "function confidentialBalanceOf(address account) view returns (bytes32)",
+  "function lastPayer(address account) view returns (address)",
+]);
 
 export const FHE_CHAIN = fheBsc;
 
@@ -25,10 +36,11 @@ export const sottoAbi = parseAbi([
   "function submitVolume(uint256 programId, externalEuint64 volume, bytes proof)",
   "function grantAuditor(uint256 programId, address buyer, address auditor, uint64 validUntil)",
   "function revokeAuditor(uint256 programId, address buyer, address auditor)",
+  "function payRebate(uint256 programId, address buyer, address token)",
   "function finalize(uint256 programId)",
   "function revealTotal(uint256 programId, uint64 total, bytes decryptionProof)",
   "function getProgram(uint256 programId) view returns (address supplier, uint64 deadline, uint8 tierCount, bool finalized, bool revealed, uint64 revealedTotal, uint256 buyerCount, bytes32 totalHandle)",
-  "function getBuyer(uint256 programId, address buyer) view returns (bool joined, bool computed, bytes32 volumeHandle, bytes32 rebateHandle)",
+  "function getBuyer(uint256 programId, address buyer) view returns (bool joined, bool computed, bytes32 volumeHandle, bytes32 rebateHandle, bool paid, address paidToken)",
   "function getBuyers(uint256 programId) view returns (address[])",
   "function isGrantActive(uint256 programId, address buyer, address auditor) view returns (bool)",
   "event ProgramCreated(uint256 indexed programId, address indexed supplier, uint64 deadline, uint8 tierCount)",
@@ -53,4 +65,14 @@ export async function write(
   params: { functionName: string; args: readonly unknown[] },
 ): Promise<`0x${string}`> {
   return client.writeContract({ address: SOTTO_ADDRESS, abi: sottoAbi, ...params });
+}
+
+/** Same as write(), for any contract. */
+export async function writeTo(
+  client: { writeContract: (...a: any[]) => Promise<`0x${string}`> },
+  address: `0x${string}`,
+  abi: readonly unknown[],
+  params: { functionName: string; args: readonly unknown[] },
+): Promise<`0x${string}`> {
+  return client.writeContract({ address, abi, ...params });
 }

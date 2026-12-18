@@ -13,3 +13,4 @@ coverage/
 
 .ref/
 ignition/deployments/
+tools/bin/

@@ -10,7 +10,7 @@ Tagline: rebates without the reveal.
 
 | Item | Value |
 |---|---|
-| Contract `Sotto` | [`0x529d7447f2881666A854A896982db1Cc8F816Ac4`](https://testnet.bscscan.com/address/0x529d7447f2881666A854A896982db1Cc8F816Ac4) |
+| Contract `Sotto` | [`0x8E5133F15f7D6f20619890790499c9ec40a8Df1A`](https://testnet.bscscan.com/address/0x8E5133F15f7D6f20619890790499c9ec40a8Df1A) |
 | Chain | BNB Smart Chain testnet, chain id 97 |
 | Real FHE run | programme #1, tiers 2/4/6%, buyers $500k/$2.5M/$5M, public total **$410,000**, each buyer decrypts only its own rebate |
 | Evidence | [docs/e2e-bsc-testnet.md](docs/e2e-bsc-testnet.md), and the in-app Evidence page |

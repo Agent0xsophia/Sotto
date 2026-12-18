@@ -1,7 +1,8 @@
 import { buildModule } from "@nomicfoundation/hardhat-ignition/modules";
 
-// Deploys the Sotto contract. One deployment serves many suppliers.
+// Deploys the Sotto contract and the testnet confidential token. One deployment serves many suppliers.
 export default buildModule("Sotto", (m) => {
   const sotto = m.contract("Sotto");
-  return { sotto };
+  const usd = m.contract("ConfidentialUSDMock");
+  return { sotto, usd };
 });

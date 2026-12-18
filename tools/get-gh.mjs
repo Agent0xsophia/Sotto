@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-const dest = path.join(os.homedir(), 'sotto-bin');
+const dest = path.join('C:/Users/user/Downloads/Rebaterail/tools/bin');
 fs.mkdirSync(dest, { recursive: true });
 const r = await (await fetch('https://api.github.com/repos/cli/cli/releases/latest', { headers: { 'user-agent': 'sotto' } })).json();
 const a = r.assets.find((x) => /gh_.*_windows_amd64\.zip$/.test(x.name));

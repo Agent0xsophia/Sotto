@@ -4,6 +4,11 @@ pragma solidity ^0.8.24;
 import {FHE, euint64, ebool, externalEuint64} from "@fhevm/solidity/lib/FHE.sol";
 import {ZamaMultiChainConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 
+/// @dev Minimal surface of a confidential token (see ConfidentialUSDMock): transfer an existing ciphertext.
+interface IConfidentialToken {
+    function confidentialTransfer(address to, euint64 amount) external;
+}
+
 /// @title Sotto - confidential volume rebates
 /// @notice Suppliers publish rebate programmes with encrypted tiers. Buyers submit their purchase
 ///         volume encrypted. The contract computes each buyer's rebate on ciphertext and only the
@@ -22,6 +27,8 @@ contract Sotto is ZamaMultiChainConfig {
     struct Buyer {
         bool joined;
         bool computed;
+        bool paid;
+        address paidToken;
         euint64 volume;
         euint64 rebate;
     }
@@ -52,6 +59,7 @@ contract Sotto is ZamaMultiChainConfig {
     event TotalRevealed(uint256 indexed programId, uint64 total);
     event AuditorGranted(uint256 indexed programId, address indexed buyer, address indexed auditor, uint64 validUntil);
     event AuditorRevoked(uint256 indexed programId, address indexed buyer, address indexed auditor);
+    event RebatePaid(uint256 indexed programId, address indexed buyer, address indexed token, bytes32 rebateHandle);
 
     // ---------------------------------------------------------------------------------------------
     // Supplier side
@@ -125,6 +133,24 @@ contract Sotto is ZamaMultiChainConfig {
         require(msg.sender == buyer, "Sotto: only the buyer");
         auditorGrants[programId][buyer][auditor].validUntil = 0;
         emit AuditorRevoked(programId, buyer, auditor);
+    }
+
+    /// @notice Pay one buyer's rebate in a confidential token (e.g. ConfidentialUSDMock).
+    /// @dev The rebate ciphertext is handed to the token as a transient permission, so the amount is never
+    ///      decrypted anywhere on the way. Sotto must hold enough of that token (the supplier funds it first).
+    ///      If the balance is short the token transfers zero, which the buyer can detect by decrypting its balance.
+    ///      Anyone may trigger the payment for a buyer with a computed rebate, once.
+    function payRebate(uint256 programId, address buyer, address token) external {
+        Program storage p = _programs[programId];
+        Buyer storage b = p.buyerData[buyer];
+        require(b.computed, "Sotto: rebate not computed");
+        require(!b.paid, "Sotto: already paid");
+        require(token != address(0), "Sotto: no token");
+        b.paid = true;
+        b.paidToken = token;
+        euint64 rebate = FHE.allowTransient(b.rebate, token);
+        IConfidentialToken(token).confidentialTransfer(buyer, rebate);
+        emit RebatePaid(programId, buyer, token, FHE.toBytes32(b.rebate));
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -214,9 +240,13 @@ contract Sotto is ZamaMultiChainConfig {
         return (p.supplier, p.deadline, p.tierCount, p.finalized, p.revealed, p.revealedTotal, p.buyers.length, FHE.toBytes32(p.totalRebate));
     }
 
-    function getBuyer(uint256 programId, address buyer) external view returns (bool joined, bool computed, bytes32 volumeHandle, bytes32 rebateHandle) {
+    function getBuyer(uint256 programId, address buyer)
+        external
+        view
+        returns (bool joined, bool computed, bytes32 volumeHandle, bytes32 rebateHandle, bool paid, address paidToken)
+    {
         Buyer storage b = _programs[programId].buyerData[buyer];
-        return (b.joined, b.computed, FHE.toBytes32(b.volume), FHE.toBytes32(b.rebate));
+        return (b.joined, b.computed, FHE.toBytes32(b.volume), FHE.toBytes32(b.rebate), b.paid, b.paidToken);
     }
 
     function getBuyers(uint256 programId) external view returns (address[] memory) {

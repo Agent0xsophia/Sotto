@@ -4,7 +4,7 @@ const RPCS = [
   'https://data-seed-prebsc-1-s1.bnbchain.org:8545',
   'https://bsc-testnet.public.blastapi.io',
 ];
-const ADDR = '0x529d7447f2881666A854A896982db1Cc8F816Ac4';
+const ADDR = '0x8E5133F15f7D6f20619890790499c9ec40a8Df1A';
 for (const RPC of RPCS) {
   let id = 0;
   const rpc = async (method, params) => {

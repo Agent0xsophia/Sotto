@@ -10,7 +10,7 @@ Name: **Sotto** (S-O-T-T-O). Sponsor: Zama Protocol on BNB Smart Chain testnet. 
 - Contract `contracts/contracts/Sotto.sol`: encrypted tier programmes, buyer registration, encrypted volume submission,
   per-buyer rebate computation on ciphertext, public reveal of the programme total only, buyer-only auditor grants with expiry.
 - 8 contract tests pass locally (FHE mock environment).
-- Deployed twice to BSC testnet. Current: `0x529d7447f2881666A854A896982db1Cc8F816Ac4` (see `deployments/bscTestnet.md`).
+- Deployed twice to BSC testnet. Current: `0x8E5133F15f7D6f20619890790499c9ec40a8Df1A` (see `deployments/bscTestnet.md`).
 - Real Zama FHE end-to-end run on testnet passed (programme #0, see `docs/e2e-bsc-testnet.md`): encrypted tiers,
   3 encrypted volumes, per-buyer decrypt $10,000 / $100,000 / $300,000, cross-buyer decrypt blocked, raw volume read blocked,
   supplier grant blocked, buyer-granted auditor sees only that rebate, public total $410,000 revealed on-chain.

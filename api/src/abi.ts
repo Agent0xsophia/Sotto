@@ -154,6 +154,37 @@ export const sottoAbi = [
         "type": "uint256"
       },
       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "buyer",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "rebateHandle",
+        "type": "bytes32"
+      }
+    ],
+    "name": "RebatePaid",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "programId",
+        "type": "uint256"
+      },
+      {
         "indexed": false,
         "internalType": "uint64",
         "name": "total",
@@ -358,6 +389,16 @@ export const sottoAbi = [
         "internalType": "bytes32",
         "name": "rebateHandle",
         "type": "bytes32"
+      },
+      {
+        "internalType": "bool",
+        "name": "paid",
+        "type": "bool"
+      },
+      {
+        "internalType": "address",
+        "name": "paidToken",
+        "type": "address"
       }
     ],
     "stateMutability": "view",
@@ -494,6 +535,29 @@ export const sottoAbi = [
     "type": "function"
   },
   {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "programId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "buyer",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      }
+    ],
+    "name": "payRebate",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
     "inputs": [],
     "name": "programCount",
     "outputs": [
@@ -576,4 +640,4 @@ export const sottoAbi = [
     "type": "function"
   }
 ] as const;
-export const SOTTO_ADDRESS = '0x529d7447f2881666A854A896982db1Cc8F816Ac4' as const;
+export const SOTTO_ADDRESS = '0x8E5133F15f7D6f20619890790499c9ec40a8Df1A' as const;
