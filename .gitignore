@@ -16,3 +16,4 @@ ignition/deployments/
 tools/bin/
 
 .ghhome/
+.manus/
