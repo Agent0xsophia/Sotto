@@ -3,9 +3,15 @@
   "framework": null,
   "installCommand": "npm install",
   "functions": {
-    "index.ts": {
-      "maxDuration": 20
+    "handler.ts": {
+      "maxDuration": 20,
+      "memory": 512
     }
   },
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.ts" }]
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/handler"
+    }
+  ]
 }
