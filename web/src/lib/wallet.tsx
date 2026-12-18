@@ -12,6 +12,7 @@ type WalletState = {
   connect: () => Promise<void>;
   disconnect: () => void;
   hasProvider: boolean;
+  clearError: () => void;
 };
 
 const Ctx = createContext<WalletState | null>(null);
@@ -81,9 +82,10 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   );
 
   const disconnect = useCallback(() => setAddress(undefined), []);
+  const clearError = useCallback(() => setError(undefined), []);
 
   return (
-    <Ctx.Provider value={{ address, walletClient, connecting, error, connect, disconnect, hasProvider: !!ethereum }}>
+    <Ctx.Provider value={{ address, walletClient, connecting, error, connect, disconnect, hasProvider: !!ethereum, clearError }}>
       {children}
     </Ctx.Provider>
   );

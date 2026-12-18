@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { LogOut } from "lucide-react";
+import { LogOut, X } from "lucide-react";
 import { useWallet } from "../lib/wallet";
 import { shortAddr } from "../lib/chain";
 import { Button } from "./ui";
@@ -22,7 +23,8 @@ export function Wordmark() {
 }
 
 export function WalletButton() {
-  const { address, connect, disconnect, connecting } = useWallet();
+  const { address, connect, disconnect, connecting, hasProvider, error, clearError } = useWallet();
+  const [help, setHelp] = useState(false);
   if (address) {
     return (
       <div className="flex items-center gap-2">
@@ -35,10 +37,53 @@ export function WalletButton() {
       </div>
     );
   }
+  if (!hasProvider) {
+    return (
+      <>
+        <Button onClick={() => setHelp(true)}>Connect wallet</Button>
+        {help && (
+          <div className="fixed inset-0 z-40 grid place-items-center bg-[var(--ink)]/30 p-4" role="dialog" aria-modal="true" aria-label="No wallet detected" onClick={() => setHelp(false)}>
+            <div className="w-full max-w-sm rounded-[var(--radius)] border border-[var(--line-strong)] bg-[var(--paper)] p-5 shadow-lg" onClick={(e) => e.stopPropagation()}>
+              <div className="mb-2 flex items-start justify-between gap-4">
+                <h2 className="text-lg font-semibold text-[var(--ink)]">No wallet found in this browser</h2>
+                <button onClick={() => setHelp(false)} className="rounded-full p-1 text-[var(--muted)] hover:text-[var(--ink)]" aria-label="Close">
+                  <X size={16} />
+                </button>
+              </div>
+              <p className="mb-3 text-sm text-[var(--ink-soft)]">
+                Sotto uses a browser wallet that supports BNB Smart Chain. Install one, or on a phone open this site inside the wallet app&apos;s own browser.
+              </p>
+              <ul className="mb-1 space-y-1.5 text-sm">
+                <li><a className="underline" href="https://metamask.io/download/" target="_blank" rel="noreferrer">MetaMask</a></li>
+                <li><a className="underline" href="https://rabby.io/" target="_blank" rel="noreferrer">Rabby</a></li>
+                <li>Brave Browser, Trust Wallet and OKX Wallet also work.</li>
+              </ul>
+              <p className="mt-3 text-xs text-[var(--muted)]">Testnet only. You need tBNB from a faucet for gas.</p>
+            </div>
+          </div>
+        )}
+        {error && <ErrorToast message={error} onClose={clearError} />}
+      </>
+    );
+  }
   return (
-    <Button onClick={() => void connect()} loading={connecting}>
-      Connect wallet
-    </Button>
+    <>
+      <Button onClick={() => void connect()} loading={connecting}>
+        Connect wallet
+      </Button>
+      {error && <ErrorToast message={error} onClose={clearError} />}
+    </>
+  );
+}
+
+function ErrorToast({ message, onClose }: { message: string; onClose: () => void }) {
+  return (
+    <div role="alert" className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-md items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--line-strong)] bg-[var(--paper)] p-3 text-sm text-[var(--ink)] shadow-lg">
+      <span className="flex-1">{message}</span>
+      <button onClick={onClose} className="rounded-full p-1 text-[var(--muted)] hover:text-[var(--ink)]" aria-label="Dismiss">
+        <X size={14} />
+      </button>
+    </div>
   );
 }
 

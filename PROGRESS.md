@@ -21,11 +21,12 @@ Name: **Sotto** (S-O-T-T-O). Sponsor: Zama Protocol on BNB Smart Chain testnet. 
 - Frontend `web/`: Vite + React 19 + Tailwind v4 + viem + Zama SDK. Pages: Landing, Programs, Create, Programme detail
   (ledger, buyer and supplier panels, rebate payout, cUSD balance decrypt, CSV export), Auditor, Scenario Sandbox, Attack lab,
   Evidence. Wallet connect via injected EIP-1193. Typecheck, build and Hallmark lint clean.
-- Code pushed to https://github.com/Agent0xsophia/Sotto (public, branch `master`).
+- Code pushed to https://github.com/Agent0xsophia/Sotto (public, branch `master`), every commit authored by Agent0xsophia.
+- Hosted: web https://sotto-web-eight.vercel.app, API https://sotto-api-ten.vercel.app (Vercel). API is read-only and returns live BSC testnet data.
 
 ## Next
 
-1. Deploy `web/` and `api/` to Vercel (needs the owner's Vercel login), set `VITE_API_URL`, run the flow from the deployed site.
+1. Drive the real browser wallet flow end to end from the deployed site (needs the owner's MetaMask).
 2. Demo video script, README polish, final QA against the hackathon rubric.
 
 ## Blockers / risks

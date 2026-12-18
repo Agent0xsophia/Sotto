@@ -14,7 +14,7 @@ Read `AGENTS.md`, then this file. Owner: Aje oluwasun Isaac. Sponsor: Zama Proto
 
 ## Next steps in priority order
 
-1. Deploy `web/` and `api/` to Vercel (needs the owner's Vercel login; ask only for that). Set `VITE_API_URL`. Check API response time on Vercel for many buyers.
+1. Hosted on Vercel (done). Web https://sotto-web-eight.vercel.app, API https://sotto-api-ten.vercel.app (Vercel account wealthheritageenterprise-1736, projects sotto-web and sotto-api, deployment protection off for these two projects only). Vercel env `VITE_API_URL` is set for production. Redeploy with `web/../.vercel-cli/node_modules/.bin/vercel.cmd deploy --prod --yes` from `web/` or `api/`, then run `node tools/vercel-open.mjs` (turns protection off again for new deployments if Vercel re-applies it). Smoke test: `node tools/check-deploy.mjs https://sotto-web-eight.vercel.app https://sotto-api-ten.vercel.app`.
 2. Drive the real browser wallet flow end to end: connect, create, submit, decrypt, grant, pay, reveal. Needs a browser wallet; ask the owner.
 3. Confirm the Attack lab checks report "Blocked" against the live contract.
 4. Visual polish of Programme detail and the other pages (less table look, more story), mobile check, dark mode, contrast.
@@ -39,3 +39,9 @@ Read `AGENTS.md`, then this file. Owner: Aje oluwasun Isaac. Sponsor: Zama Proto
 - Ignition deploy needs `HARDHAT_IGNITION_CONFIRM_DEPLOYMENT=true` and `HARDHAT_IGNITION_CONFIRM_RESET=true`.
 - viem's parseAbi rejects the custom FHE types: the frontend ABI uses `bytes32` for FHE handles. Do not change that back.
 - The Zama SDK version is 3.9.2 with `@fhevm/solidity` 0.14.9; the official confidential stablecoin package needs a newer one, so the token is custom.
+
+## Hosted state (18 Dec 2026)
+- Web https://sotto-web-eight.vercel.app, API https://sotto-api-ten.vercel.app. API health, programmes, report.json and report.csv return 200 in 0.3 to 0.9 s.
+- Git identity fixed: all commits authored and committed by Agent0xsophia <370451651+Agent0xsophia@users.noreply.github.com> (repo recreated under Agent0xsophia after the old one was deleted). No Manus co-author trailers.
+- The in-app browser has no wallet extension, so it shows the new "No wallet found" dialog. The real wallet flow must be tested in the owner's browser with MetaMask.
+- The old C:\Users\user\Downloads\Rebaterail folder is gone (an empty locked 'contracts' subfolder may remain until restart).
