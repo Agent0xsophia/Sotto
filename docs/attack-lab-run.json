@@ -1,0 +1,174 @@
+{
+  "startedAt": "2026-12-18T14:24:48.594Z",
+  "url": "https://sottolabs.vercel.app",
+  "checks": [
+    {
+      "id": "forge",
+      "title": "Submit a forged encrypted volume",
+      "state": "Blocked",
+      "detail": "The contract function \"submitVolume\" reverted with the following reason: Attempted to convert to an invalid type.",
+      "expected": "A registered buyer (Buyer B, who has not submitted) sends a random ciphertext handle with a made-up input proof.",
+      "at": "2026-12-18T14:27:08.607Z"
+    },
+    {
+      "id": "grant",
+      "title": "Supplier opens a buyer",
+      "state": "Blocked",
+      "detail": "Sotto: only the buyer",
+      "expected": "The supplier tries to grant an auditor access to Buyer C’s rebate.",
+      "at": "2026-12-18T14:27:09.663Z"
+    },
+    {
+      "id": "payout",
+      "title": "Pay a rebate from a wallet that is not the supplier",
+      "state": "Blocked",
+      "detail": "Sotto: only supplier",
+      "expected": "A stranger tries to trigger the cUSD payout for Buyer C.",
+      "at": "2026-12-18T14:27:10.703Z"
+    },
+    {
+      "id": "late",
+      "title": "Submit a volume after the deadline",
+      "state": "Blocked",
+      "detail": "Sotto: closed",
+      "expected": "The same buyer tries to submit after the deadline.",
+      "at": "2026-12-18T14:30:16.866Z"
+    },
+    {
+      "id": "tamper",
+      "title": "Inflate the published total with a genuine proof",
+      "state": "Blocked",
+      "detail": "FHE decryption proof rejected: it does not sign this value",
+      "expected": "The genuine total and decryption proof from the Zama key management service are reused with a total 100 cents higher.",
+      "at": "2026-12-18T14:30:34.852Z"
+    },
+    {
+      "id": "reveal",
+      "title": "Overwrite an already revealed total",
+      "state": "Blocked",
+      "detail": "Sotto: not revealable",
+      "expected": "Anyone tries to overwrite the already revealed total.",
+      "at": "2026-12-18T14:30:50.475Z"
+    },
+    {
+      "id": "steal",
+      "title": "Decrypt another buyer",
+      "state": "Blocked",
+      "detail": "This encrypted value belongs to someone else. Only its owner can decrypt it.",
+      "expected": "The supplier’s wallet (not entitled) asks the Zama relayer to decrypt Buyer C’s rebate.",
+      "at": "2026-12-18T14:30:54.512Z"
+    }
+  ],
+  "txs": [
+    {
+      "from": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A",
+      "hash": "0xa0a848bec47f696715c73d45448d40546835d9ebc4c774cfc69506af49f07af6",
+      "to": "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb",
+      "fn": "0x86ba15b0",
+      "at": "2026-12-18T14:26:00.125Z"
+    },
+    {
+      "from": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A",
+      "hash": "0xb383228988d1ed9dad2d4423a03905833420364875020223d947157fe053a71a",
+      "to": "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb",
+      "fn": "0xef2a1747",
+      "at": "2026-12-18T14:26:02.129Z"
+    },
+    {
+      "from": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A",
+      "hash": "0x33b21c99e6b291d17a080dee405047e721f9e1ce644a12307ef0c0083af82989",
+      "to": "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb",
+      "fn": "0xef2a1747",
+      "at": "2026-12-18T14:26:03.418Z"
+    },
+    {
+      "from": "0x1740763dC89da62E3229D2E63B4585608F6da73b",
+      "hash": "0x421a01c09de00f66d2a72df69eecd1abd33a5445a7869179a9d9a273b9afb468",
+      "to": "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb",
+      "fn": "0x0ac171d3",
+      "at": "2026-12-18T14:26:59.895Z"
+    },
+    {
+      "from": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A",
+      "hash": "0xf0b53145aa9fa9e802a85f7a37a0b8e29cd35bb799204ce5b3461dbf1b646ac4",
+      "fn": "finalize",
+      "at": "2026-12-18T14:30:17.715Z"
+    },
+    {
+      "from": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A",
+      "hash": "0xb27ba0e4435cf1f132e3adc5bb88fb8254e49c65d406b4730953cd35f194654c",
+      "to": "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb",
+      "fn": "0x4842b909",
+      "at": "2026-12-18T14:30:42.193Z"
+    }
+  ],
+  "errors": [],
+  "steps": [
+    {
+      "name": "wallet detected as supplier",
+      "at": "2026-12-18T14:24:53.805Z",
+      "address": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A"
+    },
+    {
+      "name": "attack programme created",
+      "at": "2026-12-18T14:26:04.890Z",
+      "id": 16,
+      "buyers": [
+        "0x34d4E8e9D905209460230D8aEdE308c8cFf117fE",
+        "0x1740763dC89da62E3229D2E63B4585608F6da73b"
+      ]
+    },
+    {
+      "name": "buyer C submitted a real sealed volume",
+      "at": "2026-12-18T14:27:02.079Z",
+      "volume": "500000"
+    },
+    {
+      "name": "Submit a forged encrypted volume: Blocked (The contract function \"submitVolume\" reverted with the following reason: Attempted to convert to an invalid type.)",
+      "at": "2026-12-18T14:27:08.608Z"
+    },
+    {
+      "name": "Supplier opens a buyer: Blocked (Sotto: only the buyer)",
+      "at": "2026-12-18T14:27:09.663Z"
+    },
+    {
+      "name": "Pay a rebate from a wallet that is not the supplier: Blocked (Sotto: only supplier)",
+      "at": "2026-12-18T14:27:10.703Z"
+    },
+    {
+      "name": "waiting 177s for the deadline",
+      "at": "2026-12-18T14:27:10.704Z"
+    },
+    {
+      "name": "Submit a volume after the deadline: Blocked (Sotto: closed)",
+      "at": "2026-12-18T14:30:16.866Z"
+    },
+    {
+      "name": "supplier closed the programme (finalize)",
+      "at": "2026-12-18T14:30:18.805Z",
+      "hash": "0xf0b53145aa9fa9e802a85f7a37a0b8e29cd35bb799204ce5b3461dbf1b646ac4"
+    },
+    {
+      "name": "Inflate the published total with a genuine proof: Blocked (FHE decryption proof rejected: it does not sign this value)",
+      "at": "2026-12-18T14:30:34.852Z"
+    },
+    {
+      "name": "total revealed publicly",
+      "at": "2026-12-18T14:30:44.663Z",
+      "cents": 1000000
+    },
+    {
+      "name": "Overwrite an already revealed total: Blocked (Sotto: not revealable)",
+      "at": "2026-12-18T14:30:50.475Z"
+    },
+    {
+      "name": "Decrypt another buyer: Blocked (This encrypted value belongs to someone else. Only its owner can decrypt it.)",
+      "at": "2026-12-18T14:30:54.512Z"
+    }
+  ],
+  "programId": 16,
+  "deadline": 1797604197,
+  "revealedTotal": 1000000,
+  "passed": true,
+  "finishedAt": "2026-12-18T14:30:54.767Z"
+}

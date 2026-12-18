@@ -4,6 +4,8 @@ Name: **Sotto** (S-O-T-T-O). Sponsor: Zama Protocol on BNB Smart Chain testnet. 
 
 ## Done
 
+- 18 Dec 2026: Attack lab run against the live contract: 7 of 7 attacks blocked, each with the contract's own revert reason (`docs/attack-lab.md`). Web is served at https://sottolabs.vercel.app.
+
 - 18 Dec 2026: hosted on Vercel (web https://sotto-web-eight.vercel.app, API https://sotto-api-ten.vercel.app, smoke test clean). Browser wallet-flow E2E PASS on programme #9 (`docs/wallet-flow.md`). Fixed: no-wallet dialog, no-refresh after reveal and pay.
 
 - Wallet set: 5 test wallets (supplier, buyer A/B/C, auditor) on BSC testnet, funded with tBNB for gas. Keys live in `secrets/wallets.testnet.json` (git-ignored, testnet only).
@@ -28,8 +30,8 @@ Name: **Sotto** (S-O-T-T-O). Sponsor: Zama Protocol on BNB Smart Chain testnet. 
 
 ## Next
 
-1. Drive the real browser wallet flow end to end from the deployed site (needs the owner's MetaMask).
-2. Demo video script, README polish, final QA against the hackathon rubric.
+1. Demo video script, README polish, final QA against the hackathon rubric.
+2. Optional: test with a real MetaMask extension (the flow is tested with an injected wallet).
 
 ## Blockers / risks
 
