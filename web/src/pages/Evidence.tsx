@@ -7,13 +7,14 @@ const run = {
   date: "18 December 2026",
   programId: "0",
   steps: [
-    { who: "supplier", what: "createProgram", tx: "0x4353c83f7283f0d2afbc2317f91ce3233f0fd91f67e2b6c0b373cb23e6c88acc", note: "3 encrypted tiers: 2% / 4% / 6% at $0 / $1M / $4M" },
-    { who: "buyer-a", what: "submitVolume", tx: "0x7ad4d28e7fccfda1d849421772c8865122c205a81d28234f26f4590bb7dccc62", note: "$500,000 sealed" },
-    { who: "buyer-b", what: "submitVolume", tx: "0xa642b95177d848f876412a5e6622b9eb74021934d1e6ade6188fbe8df9ae5358", note: "$2,500,000 sealed" },
-    { who: "buyer-c", what: "submitVolume", tx: "0x29acfcffe0eaa4f58d219a8d55613bad6a6cac396baefc61c11e8ab0c6e18905", note: "$5,000,000 sealed" },
-    { who: "buyer-c", what: "grantAuditor", tx: "0x0f6ba0f5f6ef9ed85cd3e92cd5a79ec6da34045cfaf00520d853267b1861bbc5", note: "buyer-c opens its own rebate to the auditor; the supplier was refused" },
-    { who: "supplier", what: "finalize", tx: "0xfafa65beaae022014cafac9827b6590bef9c36d22105cced730bc9f0831f7efb", note: "after the deadline, the total becomes publicly decryptable" },
-    { who: "supplier", what: "revealTotal", tx: "0x7959b33397f0ea6567c7478b6941a32aa5d64060781ed80f7ecec2375bdd4634", note: "$410,000.00 verified on-chain" },
+    { who: "supplier", what: "createProgram", tx: "0xbb9fa59e1d056fb4deafc86fa226b079f4125b4c33da43fae5d5cc788451f822", note: "3 encrypted tiers: 2% / 4% / 6% at $0 / $1M / $4M" },
+    { who: "buyer-a", what: "submitVolume", tx: "0xe8bbbf691e9ac8bb9345b9a4b448862e4f61095783ac26839d4ccbff2d24659a", note: "$500,000 sealed" },
+    { who: "buyer-b", what: "submitVolume", tx: "0x7a14010206bbd3ab903d7e9a2f05529f0f8d84b6e1777612c9e65fb817e95a42", note: "$2,500,000 sealed" },
+    { who: "buyer-c", what: "submitVolume", tx: "0xc8d5b31aba1dd05ae18dc805db9de8f55124c9ef7af1e9892ada8e0d4185c623", note: "$5,000,000 sealed" },
+    { who: "buyer-c", what: "grantAuditor", tx: "0x477f5de45137d8948a1916d12c95ef94c9cc58850ed126751263822b3a07d011", note: "buyer-c opens its own rebate to the auditor; the supplier was refused" },
+    { who: "supplier", what: "finalize", tx: "0x2e13e27a9cf40e4a018d003a74c33e4823783cc4a1073486f820ae29fd8a806e", note: "after the deadline, the total becomes publicly decryptable" },
+    { who: "supplier", what: "revealTotal", tx: "0x6d232414a92abc4cbc3deddc163b462c6079340d3dbe847c574ed4da823868a6", note: "$410,000.00 verified on-chain" },
+    { who: "supplier", what: "payRebate", tx: "0x9866b57733d635516f949ee75f18912b4e05034cf87ff22b8a290182a9ce4ead", note: "buyer-b paid its rebate in cUSD, encrypted end to end: buyer-b then decrypted a balance of exactly $100,000.00" },
   ],
   decrypted: [
     ["buyer-a", "$10,000.00"],
@@ -54,7 +55,7 @@ export default function Evidence() {
           <ul className="flex flex-col gap-2 text-sm">
             {run.decrypted.map(([b, v]) => <li key={b} className="flex justify-between"><span>{b}</span><span className="data">{v}</span></li>)}
           </ul>
-          <p className="mt-3 text-xs text-[var(--muted)]">Only the owner of each value could decrypt it. The supplier never saw these numbers.</p>
+          <p className="mt-3 text-xs text-[var(--muted)]">Only the owner of each value could decrypt it. The supplier never saw these numbers. The cUSD balance was decrypted by the buyer's own wallet only.</p>
         </Panel>
         <Panel title="Refused by the protocol">
           <ul className="flex list-disc flex-col gap-2 pl-5 text-sm">

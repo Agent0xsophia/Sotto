@@ -1,22 +1,23 @@
 # Testnet end-to-end run (real Zama FHE, BSC testnet)
 
 Contract: `0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb` ([BscScan](https://testnet.bscscan.com/address/0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb))
-Run: 18 December 2026, programme #0.
+Payout token (cUSD): `0x14C4e4C1B2bc7f96931211BB7Da9728A700541B5` ([BscScan](https://testnet.bscscan.com/address/0x14C4e4C1B2bc7f96931211BB7Da9728A700541B5))
+Run: 18 December 2026, programme #0 on deployment #4.
 
-This is a REAL run: the output below was produced by `contracts/scripts/e2e-testnet.mjs` against BNB Smart Chain testnet (chain 97) with the Zama testnet relayer and KMS. It was produced after the auditor-grant rule was tightened so that only the buyer can open its own rebate to someone else (decision D8).
+This is a REAL run: the output below was produced by `contracts/scripts/e2e-testnet.mjs` against BNB Smart Chain testnet (chain 97) with the Zama testnet relayer and KMS. Every transaction hash below was re-checked with `eth_getTransactionReceipt`: status success, addressed to the contract or token shown.
 
 ```text
 1. supplier creates program (encrypted tiers)
-  supplier: createProgram -> 0x4353c83f7283f0d2afbc2317f91ce3233f0fd91f67e2b6c0b373cb23e6c88acc
+  supplier: createProgram -> 0xbb9fa59e1d056fb4deafc86fa226b079f4125b4c33da43fae5d5cc788451f822
    programId 0
 2. register buyers
-  supplier: addBuyer -> 0xfc782c7cd194994be188875c560453aa0062032db7cb03976f612da36a7dec78
-  supplier: addBuyer -> 0x87772e4c413e699ed1e8d0e419d9d8faaed0e54eecf3ef1218349061ff29cca1
-  supplier: addBuyer -> 0xe44a8689cd975b99d999029faa43172f07296f432b13d66d1b732d038630dfa4
+  supplier: addBuyer -> 0xdbda95f92471035dc07b68df51b7eee194c133bdc41f34a53804e88942b8aa64
+  supplier: addBuyer -> 0xc2526c927c910ce1a89797f0fef6a6c7548dbb543059ea730b6637f2b59505ba
+  supplier: addBuyer -> 0x947190d78c9dcbe83b8e2665b22a1cf849a84562ca19611bb4171f40ff8511cb
 3. buyers submit encrypted volumes
-  buyer-a: submitVolume -> 0x7ad4d28e7fccfda1d849421772c8865122c205a81d28234f26f4590bb7dccc62
-  buyer-b: submitVolume -> 0xa642b95177d848f876412a5e6622b9eb74021934d1e6ade6188fbe8df9ae5358
-  buyer-c: submitVolume -> 0x29acfcffe0eaa4f58d219a8d55613bad6a6cac396baefc61c11e8ab0c6e18905
+  buyer-a: submitVolume -> 0xe8bbbf691e9ac8bb9345b9a4b448862e4f61095783ac26839d4ccbff2d24659a
+  buyer-b: submitVolume -> 0x7a14010206bbd3ab903d7e9a2f05529f0f8d84b6e1777612c9e65fb817e95a42
+  buyer-c: submitVolume -> 0xc8d5b31aba1dd05ae18dc805db9de8f55124c9ef7af1e9892ada8e0d4185c623
 4. buyers decrypt own rebate (permit + user decryption)
    buyer-a: rebate $10,000 (expected $10,000) OK
    buyer-b: rebate $100,000 (expected $100,000) OK
@@ -26,14 +27,18 @@ This is a REAL run: the output below was produced by `contracts/scripts/e2e-test
    raw volume read: BLOCKED (Account 0x34d4E8e9D905209460230D8aEdE308c8cFf117fE is not entitled to decrypt)
 6. auditor view (granted by buyer-c)
    supplier grant attempt: BLOCKED (only the buyer)
-  buyer-c: grantAuditor -> 0x0f6ba0f5f6ef9ed85cd3e92cd5a79ec6da34045cfaf00520d853267b1861bbc5
+  buyer-c: grantAuditor -> 0x477f5de45137d8948a1916d12c95ef94c9cc58850ed126751263822b3a07d011
    isGrantActive true
    auditor sees buyer-c rebate $300,000
 7. waiting for deadline...
-   supplier: finalize -> 0xfafa65beaae022014cafac9827b6590bef9c36d22105cced730bc9f0831f7efb
+   supplier: finalize -> 0x2e13e27a9cf40e4a018d003a74c33e4823783cc4a1073486f820ae29fd8a806e
    public total $410,000 (expected $410,000)
-  supplier: revealTotal -> 0x7959b33397f0ea6567c7478b6941a32aa5d64060781ed80f7ecec2375bdd4634
+  supplier: revealTotal -> 0x6d232414a92abc4cbc3deddc163b462c6079340d3dbe847c574ed4da823868a6
    on-chain revealedTotal $410,000
+8. confidential payout in cUSDmock (encrypted transfer)
+  supplier: mint 500,000.00 to Sotto -> 0x1a5624ad5accbcf5adba6b742c4d9d56cbd198e8d29967d15578b46c9df0a712
+  supplier: payRebate buyer-b -> 0x9866b57733d635516f949ee75f18912b4e05034cf87ff22b8a290182a9ce4ead
+   buyer-b decrypted token balance $100,000 (expected $100,000)
 SOTTO END-TO-END ON BSC TESTNET: PASS
 ```
 
@@ -44,5 +49,10 @@ SOTTO END-TO-END ON BSC TESTNET: PASS
 - Each buyer could decrypt only its own rebate; another buyer's rebate and any raw volume handle were refused by the protocol (not by the app).
 - The supplier cannot grant an auditor access to a buyer's rebate; only the buyer can.
 - After the deadline the total ($410,000) was decrypted by the relayer, verified with the KMS signature on-chain, and stored by `revealTotal`.
+- The supplier paid buyer-b's rebate in cUSD. The amount moved as an encrypted ciphertext; the buyer's own wallet decrypted a balance of exactly $100,000.00. Nobody else, including the supplier, could read it.
 
-The first deployment (`0x49ba2068A7176F309DD2DABc66CF763c75A9006c`, see `deployments/bscTestnet.md`) was superseded by this one.
+## Contract tests behind this
+
+`cd contracts && npm test` runs 12 tests on the FHE mock coprocessor: tier maths, per-buyer privacy, total-only reveal, submit rules, out-of-range volumes, auditor grants and revocation, empty programme, confidential payout, supplier-only payout, transfer clamping, and ciphertext access control.
+
+Earlier deployments (`0x49ba2068A7176F309DD2DABc66CF763c75A9006c`, `0x529d7447f2881666A854A896982db1Cc8F816Ac4`, `0x8E5133F15f7D6f20619890790499c9ec40a8Df1A`) are superseded; see `deployments/bscTestnet.md`.
