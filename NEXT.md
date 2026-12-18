@@ -21,6 +21,9 @@ Read `AGENTS.md`, then this file. Owner: Aje oluwasun Isaac. Sponsor: Zama Proto
 5. Demo video script and Hackathon (HackQuest) submission.
 6. Delete the old `C:\Users\user\Downloads\Rebaterail` folder once the workspace is Sotto.
 
+- `vercel deploy --prod` from `web/` uploads the local `dist/`. Always run `npm run build` first; a deploy right after `tsc` only ships the old bundle (check the bundle hash changes).
+- The web alias `sottolabs.vercel.app` follows the production deployment. SPA routes return 200 for any path, so a smoke test cannot detect a wrong route; check the rendered page.
+
 ## Known weaknesses (be honest, do not hide)
 
 - Grant expiry is enforced by the app and API, not by the chain (FHE permissions cannot expire).
