@@ -1,0 +1,42 @@
+name: Verify Sotto
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install locked dependencies
+        run: |
+          for app in contracts api web; do npm ci --prefix "$app" --ignore-scripts; done
+      - name: Simulated FHE and generated types
+        working-directory: contracts
+        run: |
+          npm test
+          npm run build:ts
+          node ../tools/gen-abi.mjs
+          git diff --exit-code -- ../api/src/abi.ts
+      - name: Reports and routes
+        working-directory: api
+        run: |
+          npm run typecheck
+          npm test
+      - name: Browser build and calculations
+        working-directory: web
+        run: |
+          npm test
+          npm run lint -- --deny-warnings
+          npm run build
+      - name: Read-only browser smoke test
+        working-directory: web
+        run: |
+          npm install --prefix ../.ci-browser --ignore-scripts --no-save playwright@1.56.1
+          ../.ci-browser/node_modules/.bin/playwright install --with-deps chromium
+          npm run preview -- --port 4180 --strictPort &
+          for i in {1..20}; do curl -sf http://localhost:4180/ > /dev/null && break; sleep 1; done
+          node ../tools/browser-smoke.mjs
