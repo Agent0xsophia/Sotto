@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "contract": "0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb",
+    "chain": 97,
+    "block": "151399505",
+    "asset": "0x14C4e4C1B2bc7f96931211BB7Da9728A700541B5",
+    "version": "legacy",
+    "issuer": null,
+    "publicOptIn": null,
+    "accepted": 3,
+    "fundedCents": null
+  },
+  "programId": 0,
+  "supplier": "0x82b8e4EABd22CEBdD3b325611aFe76f981B61F2A",
+  "deadline": 1797584276,
+  "tierCount": 3,
+  "status": "revealed",
+  "revealedTotal": "41000000",
+  "revealedTotalUsd": "$410,000.00",
+  "buyerCount": 3,
+  "buyers": [
+    {
+      "buyer": "0xb5c997d576d3db0633AF268D4b5B48649096622e",
+      "joined": true,
+      "submitted": true,
+      "attempted": false,
+      "volume": "encrypted",
+      "rebate": "encrypted",
+      "rebateHandle": "0xb0271f400529d931ac20a5aa34e19f7640b828472aff00000000000000610500"
+    },
+    {
+      "buyer": "0x34d4E8e9D905209460230D8aEdE308c8cFf117fE",
+      "joined": true,
+      "submitted": true,
+      "attempted": true,
+      "volume": "encrypted",
+      "rebate": "encrypted",
+      "rebateHandle": "0x550d5d6a2b6dab1fd3ae7b0d94a93ab507851f0d78ff00000000000000610500"
+    },
+    {
+      "buyer": "0x1740763dC89da62E3229D2E63B4585608F6da73b",
+      "joined": true,
+      "submitted": true,
+      "attempted": false,
+      "volume": "encrypted",
+      "rebate": "encrypted",
+      "rebateHandle": "0x1a88d2dbb133dabce210015129f16829d402e1f51eff00000000000000610500"
+    }
+  ],
+  "generatedAt": "2026-12-30T00:43:46.971Z",
+  "note": "USD cents. Total is liability. Settled amounts remain private. Attempts do not confirm transfers. Historical small totals may identify individuals."
+}

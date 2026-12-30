@@ -4,6 +4,19 @@ export const sottoAbi = [
     "anonymous": false,
     "inputs": [
       {
+        "indexed": false,
+        "internalType": "address",
+        "name": "asset",
+        "type": "address"
+      }
+    ],
+    "name": "AssetCreated",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
         "indexed": true,
         "internalType": "uint256",
         "name": "programId",
@@ -85,6 +98,31 @@ export const sottoAbi = [
         "type": "uint256"
       },
       {
+        "indexed": true,
+        "internalType": "address",
+        "name": "buyer",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "record",
+        "type": "bytes32"
+      }
+    ],
+    "name": "Certified",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "programId",
+        "type": "uint256"
+      },
+      {
         "indexed": false,
         "internalType": "bytes32",
         "name": "totalHandle",
@@ -92,6 +130,25 @@ export const sottoAbi = [
       }
     ],
     "name": "Finalized",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "programId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint64",
+        "name": "cents",
+        "type": "uint64"
+      }
+    ],
+    "name": "Funded",
     "type": "event"
   },
   {
@@ -158,21 +215,9 @@ export const sottoAbi = [
         "internalType": "address",
         "name": "buyer",
         "type": "address"
-      },
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "token",
-        "type": "address"
-      },
-      {
-        "indexed": false,
-        "internalType": "bytes32",
-        "name": "rebateHandle",
-        "type": "bytes32"
       }
     ],
-    "name": "RebatePaid",
+    "name": "SettlementAttempt",
     "type": "event"
   },
   {
@@ -259,6 +304,24 @@ export const sottoAbi = [
         "type": "uint256"
       },
       {
+        "internalType": "bytes32",
+        "name": "record",
+        "type": "bytes32"
+      }
+    ],
+    "name": "acceptRecord",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "programId",
+        "type": "uint256"
+      },
+      {
         "internalType": "address",
         "name": "buyer",
         "type": "address"
@@ -267,6 +330,19 @@ export const sottoAbi = [
     "name": "addBuyer",
     "outputs": [],
     "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "asset",
+    "outputs": [
+      {
+        "internalType": "contract ConfidentialUSDMock",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
     "type": "function"
   },
   {
@@ -305,6 +381,49 @@ export const sottoAbi = [
   },
   {
     "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "buyer",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "record",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "externalEuint64",
+        "name": "volume",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes",
+        "name": "proof",
+        "type": "bytes"
+      }
+    ],
+    "name": "certify",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "issuer",
+        "type": "address"
+      },
+      {
+        "internalType": "bool",
+        "name": "publish",
+        "type": "bool"
+      },
       {
         "internalType": "uint64",
         "name": "deadline",
@@ -359,6 +478,24 @@ export const sottoAbi = [
     "inputs": [
       {
         "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64",
+        "name": "cents",
+        "type": "uint64"
+      }
+    ],
+    "name": "fund",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
         "name": "programId",
         "type": "uint256"
       },
@@ -392,12 +529,12 @@ export const sottoAbi = [
       },
       {
         "internalType": "bool",
-        "name": "paid",
+        "name": "attempted",
         "type": "bool"
       },
       {
         "internalType": "address",
-        "name": "paidToken",
+        "name": "token",
         "type": "address"
       }
     ],
@@ -558,6 +695,40 @@ export const sottoAbi = [
     "type": "function"
   },
   {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      }
+    ],
+    "name": "policy",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "issuer",
+        "type": "address"
+      },
+      {
+        "internalType": "bool",
+        "name": "publish",
+        "type": "bool"
+      },
+      {
+        "internalType": "uint64",
+        "name": "submissions",
+        "type": "uint64"
+      },
+      {
+        "internalType": "uint64",
+        "name": "funded",
+        "type": "uint64"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
     "inputs": [],
     "name": "programCount",
     "outputs": [
@@ -565,6 +736,35 @@ export const sottoAbi = [
         "internalType": "uint256",
         "name": "",
         "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "buyer",
+        "type": "address"
+      }
+    ],
+    "name": "recordOf",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "record",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "outstanding",
+        "type": "bytes32"
       }
     ],
     "stateMutability": "view",
@@ -612,29 +812,6 @@ export const sottoAbi = [
       }
     ],
     "name": "revokeAuditor",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "programId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "externalEuint64",
-        "name": "volume",
-        "type": "bytes32"
-      },
-      {
-        "internalType": "bytes",
-        "name": "proof",
-        "type": "bytes"
-      }
-    ],
-    "name": "submitVolume",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"

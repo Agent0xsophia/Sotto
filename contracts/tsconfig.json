@@ -12,5 +12,5 @@
     "resolveJsonModule": true,
     "noEmit": true
   },
-  "include": ["hardhat.config.ts", "test/**/*.ts", "scripts/**/*.ts", "ignition/**/*.ts"]
+  "include": ["artifacts/**/*.d.ts", "hardhat.config.ts", "test/**/*.ts", "scripts/**/*.ts", "ignition/**/*.ts"]
 }

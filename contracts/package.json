@@ -11,9 +11,9 @@
   "scripts": {
     "build:ts": "tsc --project tsconfig.json --noEmit",
     "chain": "hardhat node --network hardhatMainnet",
-    "clean": "rimraf ./artifacts ./cache ./coverage ./dist ./ignition/deployments ./*.tsbuildinfo",
+    "clean": "rimraf ./artifacts ./cache ./coverage ./dist ./*.tsbuildinfo",
     "compile": "hardhat build",
-    "deploy:bscTestnet": "hardhat ignition deploy --network bscTestnet ignition/modules/Sotto.ts",
+    "deploy:bscTestnet": "hardhat ignition deploy --network bscTestnet --deployment-id SottoV2 ignition/modules/Sotto.ts",
     "test": "hardhat test"
   },
   "dependencies": {

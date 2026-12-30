@@ -1,3 +1,5 @@
+> Historical deployment #4 notes. For local V2 see the root README and SPEC.md. Old transaction drivers and commands are historical only.
+
 # Sotto progress
 
 Name: **Sotto** (S-O-T-T-O). Sponsor: Zama Protocol on BNB Smart Chain testnet. Event: BNB Privacy Hackathon (Zama track), deadline 15 Jan 2027 23:59 UTC.

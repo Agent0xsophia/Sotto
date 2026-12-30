@@ -1,10 +1,12 @@
+> Historical deployment #4 notes. For local V2 see the root README and SPEC.md. Old transaction drivers and commands are historical only.
+
 # Browser wallet flow on the deployed site
 
 Run 2026-12-18T13:24:35.920Z against https://sotto-web-eight.vercel.app. Headless Chrome, injected EIP-1193 wallet signing with the testnet test wallets (no MetaMask).
 
 Result: **PASS**
 
-Programme #9, revealed total $80,000. Buyer cUSD balance before payout 160,000.00 cUSD, after 240,000.00 cUSD (change 80,000.00 cUSD). cUSD is confidential (ERC-7984), so the balance was decrypted by the buyer’s own wallet in the browser, not read with a plain balanceOf.
+Programme #9, revealed total $80,000. Buyer cUSD balance before payout 160,000.00 cUSD, after 240,000.00 cUSD (change 80,000.00 cUSD). cUSD is a custom confidential mock, so the balance was decrypted by the buyer’s own wallet in the browser, not read with a plain balanceOf.
 
 ## Transactions sent by the page
 

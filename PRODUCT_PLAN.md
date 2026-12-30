@@ -1,3 +1,5 @@
+> Historical deployment #4 notes. For local V2 see the root README and SPEC.md. Old transaction drivers and commands are historical only.
+
 # Sotto — Product Plan (plain-English version)
 
 Status: planning only. Nothing is built yet.

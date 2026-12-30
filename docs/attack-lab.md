@@ -1,3 +1,5 @@
+> Historical deployment #4 notes. For local V2 see the root README and SPEC.md. Old transaction drivers and commands are historical only.
+
 # Attack lab against the live contract
 
 Run 2026-12-18T14:24:48.594Z against https://sottolabs.vercel.app. Headless Chrome with an injected EIP-1193 wallet signing with the testnet test wallets (no MetaMask). Each write is an on-chain dry run (`eth_call`) from the real attacker address; nothing is sent and no gas is spent. The contract's own revert reason is shown.

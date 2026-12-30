@@ -1,3 +1,5 @@
+> Historical deployment #4 notes. For local V2 see the root README and SPEC.md. Old transaction drivers and commands are historical only.
+
 # Sotto: handoff notes (read me first)
 
 Read `AGENTS.md`, then this file. Owner: Aje oluwasun Isaac. Sponsor: Zama Protocol (FHE) on BNB Smart Chain testnet. Goal: win the BNB Privacy Hackathon (Zama track), quality 95 to 98 out of 100. Build only on this PC. Never commit secrets (`secrets/` is git-ignored). Never say the old project name anywhere.

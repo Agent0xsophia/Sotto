@@ -2,18 +2,18 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Lock, Eye, ShieldCheck } from "lucide-react";
 import { Button, Cipher, Step } from "../components/ui";
-import { Wordmark } from "../components/TopBar";
+import { WalletButton, Wordmark } from "../components/TopBar";
 import { useWallet } from "../lib/wallet";
 
 const whoSees = [
   { what: "Tier rates and thresholds", s: "own programme", a: "no", b: "no", p: "no" },
-  { what: "A buyer’s volume", s: "no", a: "only as a rebate", b: "no", p: "no" },
+  { what: "A buyer’s volume", s: "no", a: "own records", b: "no", p: "no" },
   { what: "A buyer’s rebate", s: "no", a: "yes, theirs", b: "no", p: "no" },
-  { what: "Programme total", s: "after close", a: "after close", b: "after close", p: "after close" },
+  { what: "Programme total", s: "if released", a: "if released", b: "if released", p: "if released" },
 ];
 
 export default function Landing() {
-  const { connect, address } = useWallet();
+  const { address } = useWallet();
   return (
     <div className="min-h-screen">
       <header className="container flex h-14 items-center justify-between">
@@ -27,7 +27,7 @@ export default function Landing() {
               <Button>Create a program</Button>
             </Link>
           ) : (
-            <Button onClick={() => void connect()}>Connect wallet</Button>
+            <WalletButton />
           )}
         </div>
       </header>
@@ -37,27 +37,35 @@ export default function Landing() {
         <section className="container grid gap-10 pb-16 pt-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:pt-16">
           <div>
             <h1 className="text-[clamp(2.5rem,5vw,4rem)] leading-[1.05] tracking-[-0.02em]">
-              Rebates without leaked numbers.
+              Confidential rebates for distributors.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-[var(--ink-soft)]">
-              Buyers prove their volume without revealing it. Only the programme total goes public.
+              Calculate rebates on encrypted downstream sales. Protect the supplier’s pricing schedule and
+              keep customer records with the sales issuer.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              {address ? (
-                <Link to="/create">
-                  <Button className="h-11 px-5">Create a program</Button>
-                </Link>
-              ) : (
-                <Button className="h-11 px-5" onClick={() => void connect()}>
-                  Connect wallet
-                </Button>
-              )}
-              <Link to="/programs">
-                <Button variant="ghost" className="h-11 px-5">
-                  See live programs <ArrowRight size={16} aria-hidden />
-                </Button>
+              <Link
+                className="inline-flex items-center gap-2 rounded-md bg-[var(--yellow)] px-5 py-3 font-medium"
+                to="/playground"
+              >
+                Try a live rebate <ArrowRight size={16} />
+              </Link>
+              <Link
+                className="inline-flex items-center rounded-md border border-[var(--line-strong)] px-5 py-3"
+                to="/programs/0"
+              >
+                View testnet run
               </Link>
             </div>
+            <p className="mt-4 text-sm text-[var(--muted)]">
+              <Link className="underline" to="/sandbox">
+                Try the sandbox without a wallet
+              </Link>
+              {" · "}
+              <Link className="underline" to="/evidence">
+                BSC transaction receipts
+              </Link>
+            </p>
           </div>
 
           {/* Signature: the encrypted ledger */}
@@ -87,7 +95,10 @@ export default function Landing() {
                 <span className="data">$410,000.00</span>
               </li>
             </ul>
-            <p className="mt-3 text-xs text-[var(--muted)]">Values shown from a real BNB testnet run (18 Dec 2026).</p>
+            <p className="mt-3 text-xs text-[var(--muted)]">
+              V2 uses issuer-certified sales. The public sees the aggregate after three buyers accept and the
+              programme closes.
+            </p>
           </motion.div>
         </section>
 
@@ -98,8 +109,8 @@ export default function Landing() {
             <div className="grid gap-5 text-[var(--ink-soft)]">
               <p>
                 <Eye size={18} className="mr-2 inline text-[var(--ink)]" aria-hidden />
-                Publish tiers and every buyer knows your pricing floor. Ask buyers for volumes and you expose their
-                spend, and their rivals’.
+                Publish tiers and every buyer knows your pricing floor. Ask buyers for volumes and you expose
+                their spend, and their rivals’.
               </p>
               <p>
                 <Lock size={18} className="mr-2 inline text-[var(--ink)]" aria-hidden />
@@ -116,11 +127,12 @@ export default function Landing() {
             <Step n={1} title="The supplier seals the tiers">
               Rates and thresholds are encrypted in the browser before they reach the chain.
             </Step>
-            <Step n={2} title="Each buyer seals its volume">
-              The contract computes the rebate on ciphertext. Only the buyer can decrypt its own number.
+            <Step n={2} title="The sales issuer certifies volume">
+              In V2 the trusted issuer seals the record. The buyer accepts its reference and Sotto computes
+              the rebate on ciphertext.
             </Step>
-            <Step n={3} title="The total is revealed">
-              After the deadline anyone can open the programme total, with a cryptographic proof.
+            <Step n={3} title="Buyers reconcile payments">
+              Each buyer checks the balance due. Public totals require opt-in and three accepted records.
             </Step>
           </div>
         </section>
@@ -154,8 +166,9 @@ export default function Landing() {
               </table>
             </div>
             <p className="mt-4 max-w-3xl text-sm text-[var(--muted)]">
-              An auditor can be granted access to one buyer’s rebate by that buyer, with an expiry set on-chain. Grant
-              expiry is enforced by the Sotto app, since FHE permissions cannot be time-boxed on-chain.
+              The issuer knows sales. Buyers may infer their effective rate and can permanently share their
+              rebate with an auditor. Wallets, timestamps and funding are public. Known contributions can
+              reveal private amounts even in a group.
             </p>
           </div>
         </section>
@@ -164,10 +177,10 @@ export default function Landing() {
         <section className="bg-[var(--dark)] text-[var(--bg)]">
           <div className="container grid gap-8 py-16 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-end">
             <div>
-              <h2 className="text-3xl !text-[var(--bg)]">Confidentiality by Zama FHE. Settled on BNB Chain.</h2>
+              <h2 className="text-3xl !text-[var(--bg)]">Zama FHE on BNB Smart Chain testnet.</h2>
               <p className="mt-4 max-w-xl text-[var(--on-dark-mute)]">
-                Built with the Zama Protocol on BNB Smart Chain testnet: fully homomorphic encryption, encrypted end to
-                end, verifiable on-chain.
+                Built with the Zama Protocol on BNB Smart Chain testnet: fully homomorphic encryption,
+                encrypted end to end, verifiable on-chain.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

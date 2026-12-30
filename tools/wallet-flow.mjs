@@ -1,3 +1,5 @@
+// Archived deployment #4 fixture. V2 uses contracts/scripts/e2e-testnet.mjs.
+if(process.env.RUN_LEGACY_SOTTO!=="yes")throw new Error("Archived #4 script disabled. Use the V2 suite.");
 // Real-browser end-to-end test of the Sotto web app against BNB Smart Chain testnet.
 // Drives headless Chrome on the deployed site (or a local URL) with an injected
 // EIP-1193 wallet shim that signs and sends with the test wallets in secrets/.

@@ -1,3 +1,9 @@
+## Sotto V2 · 30 December 2026
+
+[Contract](https://testnet.bscscan.com/address/0x65F06b6e5d92FeA0Ea0DfBCC69c3c7040B7A7898) · [Mock cUSD](https://testnet.bscscan.com/address/0x0aED3ca34c57ca9fC0F2F89df6087AA291a2f26d) · [Evidence](../docs/live-v2.md)
+
+> Historical deployment #4 notes. For V2 see the root README and SPEC.md. Old transaction drivers and commands are historical only.
+
 # Sotto deployments
 
 Network: BNB Smart Chain testnet (chain 97), explorer https://testnet.bscscan.com

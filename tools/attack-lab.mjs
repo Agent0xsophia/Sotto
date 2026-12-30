@@ -1,3 +1,5 @@
+// Archived deployment #4 fixture. V2 uses contracts/scripts/e2e-testnet.mjs.
+if(process.env.RUN_LEGACY_SOTTO!=="yes")throw new Error("Archived #4 script disabled. Use the V2 suite.");
 // Runs the Sotto Attack lab in a real browser against the deployed site and the live BSC testnet contract.
 // Usage: node tools/attack.mjs [url]   (default: https://sottolabs.vercel.app)
 // Creates a fresh attack programme (Buyer B never submits, Buyer C submits a real sealed volume), then drives every

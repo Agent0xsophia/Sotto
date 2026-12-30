@@ -1,3 +1,5 @@
+> Historical deployment #4 notes. For local V2 see the root README and SPEC.md. Old transaction drivers and commands are historical only.
+
 # Testnet end-to-end run (real Zama FHE, BSC testnet)
 
 Contract: `0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb` ([BscScan](https://testnet.bscscan.com/address/0xc5072f863b2ad900d00e3cD9253ccD63c5deEbAb))

@@ -1,16 +1,29 @@
+import { useId } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
 import { AlertTriangle, Inbox, Loader2 } from "lucide-react";
 
-type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" | "danger"; loading?: boolean };
+type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: "primary" | "ghost" | "danger";
+  loading?: boolean;
+};
 
-export function Button({ variant = "primary", loading, children, className = "", disabled, ...rest }: BtnProps) {
+export function Button({
+  variant = "primary",
+  loading,
+  children,
+  className = "",
+  disabled,
+  ...rest
+}: BtnProps) {
   const base =
     "inline-flex items-center justify-center gap-2 h-10 px-4 rounded-[var(--radius-sm)] text-[15px] font-medium transition-colors duration-[var(--dur-micro)] disabled:opacity-50 disabled:cursor-not-allowed";
   const styles = {
-    primary: "bg-[var(--yellow)] text-[var(--ink)] hover:bg-[var(--yellow-mid)] border border-[var(--ink)]/10",
+    primary:
+      "bg-[var(--yellow)] text-[var(--ink)] hover:bg-[var(--yellow-mid)] border border-[var(--ink)]/10",
     ghost: "bg-transparent text-[var(--ink)] border border-[var(--line-strong)] hover:border-[var(--ink)]",
-    danger: "bg-transparent text-[var(--danger)] border border-[var(--danger)]/40 hover:border-[var(--danger)]",
+    danger:
+      "bg-transparent text-[var(--danger)] border border-[var(--danger)]/40 hover:border-[var(--danger)]",
   }[variant];
   return (
     <button className={`${base} ${styles} ${className}`} disabled={disabled || loading} {...rest}>
@@ -20,14 +33,18 @@ export function Button({ variant = "primary", loading, children, className = "",
   );
 }
 
-export function Field({ label, hint, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string }) {
-  const id = `f-${label.replace(/\W+/g, "-").toLowerCase()}-${Math.random().toString(36).slice(2, 6)}`;
+export function Field({
+  label,
+  hint,
+  ...rest
+}: InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string }) {
+  const id = useId();
   return (
     <label htmlFor={id} className="flex flex-col gap-1.5 text-sm text-[var(--ink-soft)]">
       <span>{label}</span>
       <input
         id={id}
-        className="h-10 rounded-[var(--radius-sm)] border border-[var(--line-strong)] bg-[var(--paper)] px-3 text-[15px] text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:border-[var(--ink)]"
+        className="min-w-0 w-full h-10 rounded-[var(--radius-sm)] border border-[var(--line-strong)] bg-[var(--paper)] px-3 text-[15px] text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:border-[var(--ink)]"
         {...rest}
       />
       {hint && <span className="text-xs text-[var(--muted)]">{hint}</span>}
@@ -35,11 +52,19 @@ export function Field({ label, hint, ...rest }: InputHTMLAttributes<HTMLInputEle
   );
 }
 
-export function Panel({ title, children, aside }: { title?: string; children: ReactNode; aside?: ReactNode }) {
+export function Panel({
+  title,
+  children,
+  aside,
+}: {
+  title?: string;
+  children: ReactNode;
+  aside?: ReactNode;
+}) {
   return (
     <section className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--paper)]">
       {title && (
-        <header className="flex items-center justify-between gap-4 border-b border-[var(--line)] px-5 py-3">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] px-5 py-3">
           <h2 className="text-base font-semibold">{title}</h2>
           {aside}
         </header>
@@ -72,7 +97,10 @@ export function Empty({ title, body, action }: { title: string; body: string; ac
 
 export function ErrorBox({ message, retry }: { message: string; retry?: () => void }) {
   return (
-    <div role="alert" className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--danger)]/40 bg-[var(--danger-soft)] p-3 text-sm text-[var(--danger)]">
+    <div
+      role="alert"
+      className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--danger)]/40 bg-[var(--danger-soft)] p-3 text-sm text-[var(--danger)]"
+    >
       <AlertTriangle size={18} className="mt-0.5 shrink-0" aria-hidden />
       <div className="flex-1">{message}</div>
       {retry && (
@@ -85,7 +113,10 @@ export function ErrorBox({ message, retry }: { message: string; retry?: () => vo
 }
 
 export function Notice({ tone = "info", children }: { tone?: "info" | "ok"; children: ReactNode }) {
-  const c = tone === "ok" ? "border-[var(--ok)]/40 bg-[var(--ok-soft)] text-[var(--ok)]" : "border-[var(--yellow)] bg-[var(--yellow-soft)] text-[var(--ink)]";
+  const c =
+    tone === "ok"
+      ? "border-[var(--ok)]/40 bg-[var(--ok-soft)] text-[var(--ok)]"
+      : "border-[var(--yellow)] bg-[var(--yellow-soft)] text-[var(--ink)]";
   return <div className={`rounded-[var(--radius-sm)] border p-3 text-sm ${c}`}>{children}</div>;
 }
 
@@ -120,13 +151,19 @@ export function Status({ children, tone }: { children: ReactNode; tone: "open" |
     closed: "bg-[var(--bg)] text-[var(--muted)] border-[var(--line-strong)]",
     done: "bg-[var(--ok-soft)] text-[var(--ok)] border-[var(--ok)]/30",
   }[tone];
-  return <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs ${c}`}>{children}</span>;
+  return (
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs ${c}`}>
+      {children}
+    </span>
+  );
 }
 
 export function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
     <div className="flex gap-4">
-      <span className="data flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-sm text-[var(--yellow)]">{n}</span>
+      <span className="data flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-sm text-[var(--yellow)]">
+        {n}
+      </span>
       <div className="min-w-0">
         <p className="font-semibold">{title}</p>
         <div className="text-sm text-[var(--muted)]">{children}</div>

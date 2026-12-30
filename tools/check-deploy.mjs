@@ -6,11 +6,20 @@ if (!web || !api) {
 }
 const bust = () => `?x=${Date.now()}`;
 
-for (const p of ["/", "/programs", "/evidence", "/sandbox", "/attack-lab"]) {
+for (const p of ["/", "/programs", "/evidence", "/sandbox", "/attack"]) {
   const r = await fetch(web + p + bust());
+  if (!r.ok) throw new Error(p + " returned " + r.status);
   const b = await r.text();
   const assets = [...b.matchAll(/(?:src|href)="(\/assets\/[^"]+\.js)"/g)].map((m) => m[1]);
-  console.log("web", p, r.status, r.headers.get("content-type"), b.length, "bytes", assets.join(" ") || "(no js)");
+  console.log(
+    "web",
+    p,
+    r.status,
+    r.headers.get("content-type"),
+    b.length,
+    "bytes",
+    assets.join(" ") || "(no js)",
+  );
   if (p === "/") {
     for (const a of assets) {
       const js = await (await fetch(web + a + bust())).text();
@@ -19,9 +28,22 @@ for (const p of ["/", "/programs", "/evidence", "/sandbox", "/attack-lab"]) {
     }
   }
 }
-for (const p of ["/api/health", "/api/programmes", "/api/programmes/0/report.json", "/api/programmes/0/report.csv"]) {
+for (const p of [
+  "/api/health",
+  "/api/programmes",
+  "/api/programmes/0/report.json",
+  "/api/programmes/0/report.csv",
+]) {
   const t = Date.now();
   const r = await fetch(api + p + bust());
+  if (!r.ok) throw new Error(p + " returned " + r.status);
   const b = await r.text();
-  console.log("api", p, r.status, `${Date.now() - t}ms`, r.headers.get("content-type"), b.slice(0, 90).replace(/\s+/g, " "));
+  console.log(
+    "api",
+    p,
+    r.status,
+    `${Date.now() - t}ms`,
+    r.headers.get("content-type"),
+    b.slice(0, 90).replace(/\s+/g, " "),
+  );
 }
